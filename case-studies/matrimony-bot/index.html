@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrimony Match Bot — case study · Amol Joshi</title>
+<meta name="description" content="Case study: a private matchmaking bot for community वधू-वर groups. It reads WhatsApp biodatas, scores pairs with reasons and गुण मिलन, and keeps the admin in control of every contact. Running cost, design and market.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://amolmjoshi93.github.io/case-studies/matrimony-bot/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Matrimony Match Bot — case study">
+<meta property="og:description" content="Private, admin-reviewed matchmaking for community groups, with गुण मिलन checked against a printed panchang. Runs for almost nothing.">
+<meta property="og:url" content="https://amolmjoshi93.github.io/case-studies/matrimony-bot/">
+<meta property="og:image" content="https://amolmjoshi93.github.io/assets/og.png">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Amol Joshi, home">Amol Joshi</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+  <nav id="site-nav" aria-label="Primary">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#stack">Stack</a>
+    <a href="/blogs/">Blog</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="study-hero wrap">
+    <a class="back" href="/#work">← Selected work</a>
+    <p class="eyebrow" style="margin-top:1.25rem">Case study · Google Apps Script · Telegram · Rule-based NLP · In pilot</p>
+    <h1>Matrimony Match Bot: matchmaking where the <em>admin decides.</em></h1>
+    <p class="lede">A Telegram bot for a <span lang="mr" class="deva">वधू-वर सूचक मंडळ</span>, a community matchmaking group. Families paste the biodata they already forward on WhatsApp. The bot reads it, asks only what is missing and scores every possible pair with reasons, including गुण मिलन. The admin chooses what each family sees and when contacts are exchanged.</p>
+    <dl class="facts">
+      <div><dt>Hosting</dt><dd>₹0</dd></div>
+      <div><dt>Questions per biodata</dt><dd>2–5</dd></div>
+      <div><dt>Panchang cells matched</dt><dd>614/614</dd></div>
+      <div><dt>Automated checks</dt><dd>269</dd></div>
+    </dl>
+  </div>
+
+  <div class="study wrap">
+    <section>
+      <h2>The problem</h2>
+      <div>
+        <p>Community matchmaking groups still run on WhatsApp. Biodatas arrive in every format: numbered forms, ◼️ lists, emoji lists, long letters, and a mix of Marathi and English. The organiser reads each one, keeps a mental list of who might suit whom, and works out गुण मिलन by hand from a panchang.</p>
+        <p>Privacy is the other problem. A forwarded biodata carries the family’s phone number and address, so a family’s details reach people the family never chose. Under India’s DPDP Act, a group that stores this data needs recorded consent and a way to delete it.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>What I built</h2>
+      <div>
+        <ol>
+          <li><strong>Join and consent.</strong> A family joins with a code and accepts the group’s terms. Nothing is stored before that, and the terms version and time are recorded.</li>
+          <li><strong>Paste the biodata.</strong> A rule-based parser reads dates, heights, income, horoscope fields, sub-caste, diet, contacts and partner expectations. It also reads notes such as “please, no मकर rashi” or “no village matches”. The family checks what was read before anything is saved.</li>
+          <li><strong>Only the missing questions.</strong> Usually 2–5, different for brides and grooms. Every answer is confirmed with ✅, and replying to an earlier question corrects that answer.</li>
+          <li><strong>Preferences.</strong> Each expectation is marked 🔒 Must, ⭐ Prefer or “doesn’t matter”.</li>
+          <li><strong>Matching.</strong> Hard filters are applied both ways: gender, legal minimum age (21 for men, 18 for women), Must preferences and same gotra. Each remaining pair gets a score out of 100 with ✔/✗ reasons for each side. The score weighs preferences, written expectations, lifestyle, values and गुण मिलन.</li>
+          <li><strong>Admin review.</strong> Each pair reaches the admin first. The admin sends it to both families, to one side, or to nobody. Families see a card with no name, phone or address.</li>
+          <li><strong>Contacts by consent.</strong> A family’s contact is shared only with that family’s own consent: their 👍 on the match, or a standing “admin may share” choice. A 👎 closes the pair for good.</li>
+        </ol>
+        <p>Admins can also add profiles for parents who aren’t on Telegram and hand them over later with a one-time link. They can review a profile’s full history, and close or reopen pairs. Families and admins each have a versioned manual.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>गुण मिलन, done properly</h2>
+      <div>
+        <p>The Ashtakoota calculation is calibrated against the <span lang="mr" class="deva">घटित गुणमेलन कोष्टक</span> printed in a panchang, with its special rules: friendly rashi lords lifting a दुष्कूट, the <span lang="mr" class="deva">मृत्युषडष्टक</span> exception, the <span lang="mr" class="deva">नाडीपादवेध</span> table that decides whether एकनाडी is a real dosha, and the अभिनव groups.</p>
+        <p>The test suite checks every transcribed cell: all <strong>614</strong> guna values and all <strong>508</strong> dosha codes match the printed table. About 25 cells where the scan was unreadable are excluded.</p>
+        <p>Families choose whether guna counts at all. It blocks a match only when <em>both</em> families ask for it. When a weightier कूट scores low, the details say so by name, for example “⚠️ कमी गुण: गण 0/6, योनी 1/4”, and suggest asking a पत्रिका expert before going further.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Design decisions</h2>
+      <div>
+        <ul class="points">
+          <li><strong>Admin-mediated, not a marketplace.</strong> In a trust-based group, the organiser’s judgement is the product. The bot does the reading and scoring; a person decides who sees whom.</li>
+          <li><strong>Rules first, AI optional.</strong> The parser handles the group’s real formats without an LLM, so biodatas don’t have to be sent to a third-party AI model, and the cost per profile is usually zero. An LLM can be switched on with a monthly cap for unusual formats.</li>
+          <li><strong>Consent lives with the data.</strong> Each profile records its consent, source and terms version, and the bot refuses to share a contact without that family’s own consent. <code>/delete</code> and <code>/leave</code> erase the data and keep only IDs and dates for the audit trail.</li>
+          <li><strong>Fewer questions, more confirmations.</strong> Pilot feedback was that the bot asked too much and didn’t confirm answers. Questions now depend on what the biodata already says, and each answer is acknowledged.</li>
+          <li><strong>The Sheet stays readable.</strong> Every profile, pair, score and response is a row the admin can inspect or correct, with dropdowns on coded columns.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Running cost</h2>
+      <div>
+        <table>
+          <thead><tr><th>Item</th><th>Basis</th><th class="num">Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Hosting, database, scheduler</td><td>Google Apps Script and Sheets on a free Google account</td><td class="num">₹0</td></tr>
+            <tr><td>Messaging</td><td>Telegram Bot API</td><td class="num">₹0</td></tr>
+            <tr><td>Biodata read by the rules</td><td>Runs inside Apps Script</td><td class="num">₹0</td></tr>
+            <tr><td>Biodata read by the LLM (optional)</td><td>≈2,500 input + 600 output tokens on Sarvam 105B (₹10 / ₹25 per 1M)</td><td class="num">≈₹0.04</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2">Worst case at the default cap of 300 AI reads a month</td><td class="num">≈₹12 + GST</td></tr></tfoot>
+        </table>
+        <p class="note">These are estimates from the prompt size and Sarvam’s published rates; the LLM rate is introductory pricing through the end of 2026. Matching, गुण मिलन and messaging use no paid services. For a group, the main cost is the admin’s time, and the review queue and ready-made messages are built to cut that.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Who could use it</h2>
+      <div>
+        <p>Matchmaking in India is still mostly offline. Redseer puts the offline matrimony market at <strong>₹4,500–5,000 crore in 2025</strong>, growing 4–5% a year. That is several times the online matrimony market, which it puts at ₹1,200–1,400 crore. Demand is large and steady. The Confederation of All India Traders expected about <strong>52 lakh weddings</strong> in the November–December 2026 wedding season alone.</p>
+        <p>The offline side is where this fits:</p>
+        <ul class="points">
+          <li>community and sub-caste <span lang="mr" class="deva">वधू-वर सूचक मंडळ</span> groups and their annual <span lang="mr" class="deva">वधू-वर मेळावे</span>;</li>
+          <li>caste and community associations, temple trusts and alumni groups that run matchmaking for members;</li>
+          <li>independent matchmakers who handle a few hundred families on WhatsApp.</li>
+        </ul>
+        <p>These groups want privacy and control, which large portals don’t offer, and they can’t justify custom software. A copy of the Sheet and bot per group costs almost nothing to run. That makes a flat per-group subscription the likely model, priced on the organiser’s time saved rather than on infrastructure.</p>
+        <p class="note">There is no reliable count of such groups. The market figures above describe matchmaking as a whole, not this niche.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>What’s next</h2>
+      <div>
+        <ul class="points">
+          <li>Learn from the pilot group which reasons and scores admins actually trust, and tune the weights.</li>
+          <li>Package the setup so a new group can start from a template.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <div>
+        <ul class="points sources">
+          <li><a href="https://redseer.com/articles/whos-winning-in-indias-dating-matrimony-market-and-where-are-the-opportunities-for-platforms-and-investors/" rel="noopener">Redseer, India’s dating and matrimony market</a> (Dec 2025): offline matrimony ₹4.5–5k crore in 2025 at 4–5% CAGR; online matrimony ₹1.2–1.4k crore.</li>
+          <li><a href="https://dailypioneer.com/business/52-lakh-weddings-to-drive-rs-75-lakh-crore-business-cait" rel="noopener">The Pioneer, citing CAIT</a>: about 52 lakh weddings in the 2026 season from 21 November.</li>
+          <li><a href="https://docs.sarvam.ai/api/pricing" rel="noopener">Sarvam AI pricing</a>: Sarvam 105B ₹10 / ₹25 per 1M tokens, introductory through 2026. Checked 5 Dec 2026.</li>
+          <li><a href="https://developers.google.com/apps-script/guides/services/quotas" rel="noopener">Google Apps Script quotas</a>.</li>
+        </ul>
+        <p class="note">The examples are generic. No member’s biodata or personal details appear on this page.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Amol Joshi</p>
+  <p><a href="/#contact">Get in touch</a></p>
+</footer>
+<script src="../../assets/menu.js" defer></script>
+</body>
+</html>

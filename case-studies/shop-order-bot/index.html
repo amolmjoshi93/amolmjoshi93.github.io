@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Order Bot — case study · Amol Joshi</title>
+<meta name="description" content="Case study: a Telegram bot that turns Marathi and Hindi voice notes into priced orders in a Google Sheet, with no server. Running cost, design decisions and the potential market.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://amolmjoshi93.github.io/case-studies/shop-order-bot/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shop Order Bot — case study">
+<meta property="og:description" content="Voice-note orders in Marathi and Hindi, priced and saved to a Google Sheet, for about ₹0.16 an order and no hosting bill.">
+<meta property="og:url" content="https://amolmjoshi93.github.io/case-studies/shop-order-bot/">
+<meta property="og:image" content="https://amolmjoshi93.github.io/assets/og.png">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Amol Joshi, home">Amol Joshi</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+  <nav id="site-nav" aria-label="Primary">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#stack">Stack</a>
+    <a href="/blogs/">Blog</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="study-hero wrap">
+    <a class="back" href="/#work">← Selected work</a>
+    <p class="eyebrow" style="margin-top:1.25rem">Case study · Google Apps Script · Telegram · Sarvam AI · In pilot</p>
+    <h1>Shop Order Bot: phone orders into a ledger, with <em>no server.</em></h1>
+    <p class="lede">A Telegram bot for small businesses that take orders by phone and WhatsApp in Marathi and Hindi. A voice note or a dictated line becomes a priced order with its paid and owed amounts, saved to a Google Sheet and sent to the packing team.</p>
+    <dl class="facts">
+      <div><dt>Hosting</dt><dd>₹0</dd></div>
+      <div><dt>Per typed order</dt><dd>≈₹0.04</dd></div>
+      <div><dt>Per voice-note order</dt><dd>≈₹0.16</dd></div>
+      <div><dt>Setup</dt><dd>≈1 hr</dd></div>
+    </dl>
+  </div>
+
+  <div class="study wrap">
+    <section>
+      <h2>The problem</h2>
+      <div>
+        <p>The first customer runs an order business with two or three associates, who take orders by phone and WhatsApp in Marathi and Hindi. Orders were noted on paper and in chats. Part payments and <span lang="mr" class="deva">उधार</span> (credit) were hard to track, and the packing team found out about orders late.</p>
+        <p>An off-the-shelf order system at about <strong>₹5,000 a month</strong> was too expensive for a business this size. The real requirements were:</p>
+        <ul class="points">
+          <li>nothing new to learn for associates who already live in a chat app;</li>
+          <li>a record the owner can open and correct himself, in a spreadsheet;</li>
+          <li>running cost in the low hundreds of rupees a month.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>What I built</h2>
+      <div>
+        <p>An associate sends the bot what the customer said, typed, dictated with the phone’s Marathi keyboard, or as a voice note:</p>
+        <p class="quote" lang="mr">देसाई कोथरूड तीन डझन हापूस मोठा 1000 फोनपे दिले 1700 उधार</p>
+        <ol>
+          <li>Speech-to-text (Sarvam) turns a voice note into text.</li>
+          <li>An LLM (Sarvam 105B, JSON output) extracts the customer, area, items, quantities, payment mode and the paid and owed amounts. Rules then check its numbers, for example “1000 फोनपे दिले” is the paid part and “1700 उधार” is the credit.</li>
+          <li>Items are priced from the <strong>Products</strong> tab. If the spoken total doesn’t match the price list, the order is flagged.</li>
+          <li>The customer is matched to the <strong>Customers</strong> tab. When a name could be two people, the bot asks with buttons.</li>
+          <li>The order is saved, confirmed back to the associate, and posted to the packing group with ✅ packed and 🚚 dispatched buttons.</li>
+        </ol>
+        <p>It also handles returns (as a refund, credit or replacement), corrections sent as a reply to the confirmation, advance bookings, and bus or courier dispatch with transport charges. It sends the owner a daily report and a weekly list of credit owed. Commands such as <code>/udhaar</code>, <code>/cash</code>, <code>/pending</code> and <code>/bill</code> answer the owner’s everyday questions. Owners, order-takers and packers each have a manual in Marathi.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Design decisions</h2>
+      <div>
+        <ul class="points">
+          <li><strong>The Sheet is the database and the admin panel.</strong> The owner already understands a spreadsheet, so he can correct an order or a price without me. Apps Script runs next to the data, so there’s nothing to host or patch.</li>
+          <li><strong>Telegram, not the WhatsApp Business API.</strong> Bots are free, voice notes and inline buttons work out of the box, and a group works as the packing team’s queue. WhatsApp would have added per-conversation fees and template approvals.</li>
+          <li><strong>The LLM extracts and rules decide.</strong> The model never calculates money. Prices come from the Sheet, amounts are checked against the words spoken, and anything uncertain is flagged for a human rather than guessed.</li>
+          <li><strong>Cost controls built in.</strong> Token and audio use are logged per month with an estimated cost, there is a monthly cap, and the owner is alerted when the AI credit runs low.</li>
+          <li><strong>Tested without Google.</strong> A Node harness simulates Sheets, Telegram and Sarvam, so the whole flow runs as plain <code>node</code> tests before each deploy.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Running cost</h2>
+      <div>
+        <table>
+          <thead><tr><th>Item</th><th>Basis</th><th class="num">Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Hosting, database, scheduler</td><td>Google Apps Script and Sheets on a free Google account</td><td class="num">₹0</td></tr>
+            <tr><td>Messaging</td><td>Telegram Bot API</td><td class="num">₹0</td></tr>
+            <tr><td>Reading a typed order</td><td>≈3,000 input + 150 output tokens on Sarvam 105B (₹10 / ₹25 per 1M)</td><td class="num">≈₹0.034</td></tr>
+            <tr><td>Voice note, 15 seconds</td><td>Speech-to-text at ₹0.49 per minute, billed per second</td><td class="num">≈₹0.12</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <thead><tr><th>Scenario (per month)</th><th class="num">AI cost</th><th class="num">With 18% GST</th></tr></thead>
+          <tbody>
+            <tr><td>50 orders a day, half of them voice notes (1,500 orders)</td><td class="num">≈₹145</td><td class="num">≈₹170</td></tr>
+            <tr><td>200 orders a day, all voice notes (6,000 orders)</td><td class="num">≈₹940</td><td class="num">≈₹1,110</td></tr>
+          </tbody>
+        </table>
+        <p class="note">These are estimates from the prompt size and Sarvam’s published rates, which exclude GST. The ₹10 / ₹25 LLM rate is introductory pricing that Sarvam says runs through the end of 2026, so the LLM share may rise after that. Sarvam gives ₹100 of free credit on signup, enough for the first few hundred orders. A free Google account allows 20,000 outbound calls a day, and an order uses about five, so the free tier covers a few thousand orders a day.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Who could use it</h2>
+      <div>
+        <p>India has roughly <strong>13 million</strong> kirana and neighbourhood stores, and estimates range up to 20 million. Few of them need a full point-of-sale system. Many already run on phone orders, a notebook and credit.</p>
+        <p>The best fit is narrower:</p>
+        <ul class="points">
+          <li>businesses that take orders remotely and deliver, such as home-delivery grocers, dairies and water-can suppliers;</li>
+          <li>seasonal producers selling by phone, for example Konkan mango and cashew sellers who ship by bus and courier;</li>
+          <li>wholesalers and distributors running credit with regular retail customers;</li>
+          <li>any team of 2–10 people who take orders in Marathi, Hindi or another Indian language.</li>
+        </ul>
+        <p>Even if only 0.1% of India’s kirana stores fit that profile, that is about <strong>13,000 businesses</strong>. Copying the Sheet and code for each one costs nothing, so each new customer mainly adds a one-hour setup and their own AI usage.</p>
+        <p><strong>Pricing:</strong> it is being worked out with the first businesses. The current plan is a one-time setup fee plus a small monthly fee that covers AI usage, well below the ₹5,000-a-month systems this replaces.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>What’s next</h2>
+      <div>
+        <ul class="points">
+          <li>Turning the pilot into a product several businesses can use, each with its own Sheet and bot.</li>
+          <li>A version for mango products, with seasonal stock and advance bookings at its centre.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <div>
+        <ul class="points sources">
+          <li><a href="https://docs.sarvam.ai/api/pricing" rel="noopener">Sarvam AI pricing</a>: Sarvam 105B ₹10 / ₹25 per 1M tokens (introductory, through 2026); speech-to-text ₹0.49 per minute; ₹100 signup credit. Checked 5 Dec 2026.</li>
+          <li><a href="https://developers.google.com/apps-script/guides/services/quotas" rel="noopener">Google Apps Script quotas</a>: 20,000 URL Fetch calls a day on consumer accounts.</li>
+          <li><a href="https://www.investindia.gov.in/team-india-blogs/modernization-kirana-stores-india" rel="noopener">Invest India, Modernization of kirana stores</a>: about 13 million kirana and neighbourhood stores.</li>
+          <li><a href="https://www.cbinsights.com/research/kirana-store-india-retail" rel="noopener">CB Insights, India’s kirana stores</a>: estimates of 12–20 million.</li>
+        </ul>
+        <p class="note">The example order is made up. No customer data from the pilot appears on this page.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Amol Joshi</p>
+  <p><a href="/#contact">Get in touch</a></p>
+</footer>
+<script src="../../assets/menu.js" defer></script>
+</body>
+</html>

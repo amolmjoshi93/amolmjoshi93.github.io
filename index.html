@@ -45,7 +45,7 @@
     <p class="lede">I’m an AI-first product owner and AI solution architect. I design, architect and ship AI-enabled web and mobile products end to end, from the product decisions and system design to LLM features in production and the store listing, with AI coding agents in my daily workflow. Behind that are 11 years of engineering and technical leadership on B2B SaaS, fintech and field-service products, including leading a team of 10 at UtilizeCore.</p>
     <dl class="facts">
       <div><dt>Years in software</dt><dd>11</dd></div>
-      <div><dt>Products below</dt><dd>10</dd></div>
+      <div><dt>Products below</dt><dd>12</dd></div>
       <div><dt>Commits across them</dt><dd>1,900+</dd></div>
       <div><dt>Apps in stores</dt><dd>5</dd></div>
     </dl>
@@ -150,6 +150,49 @@
           <a href="https://play.google.com/store/apps/details?id=com.apnaprogrammer.dasbodh" rel="noopener">Google Play <span aria-hidden="true">↗</span></a>
           <a href="https://www.indusappstore.com/apps/devotional/dasbodh/com.apnaprogrammer.dasbodh/?page=details&amp;id=com.apnaprogrammer.dasbodh" rel="noopener">Indus Appstore <span aria-hidden="true">↗</span></a>
         </p>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-side">
+        <img src="assets/icons/order-bot.svg" width="88" height="88" alt="" class="ico" loading="lazy">
+        <p class="status"><span class="dot testing"></span>In pilot</p>
+      </div>
+      <div class="case-body">
+        <h3>Shop Order Bot</h3>
+        <p class="kicker">Phone and WhatsApp orders into a Google Sheet, in Marathi and Hindi</p>
+        <p>For a small business whose associates take orders over the phone. They send the order to a Telegram bot as a voice note or a dictated line, such as <span lang="mr" class="deva">“देसाई कोथरूड तीन डझन हापूस 1000 फोनपे दिले 1700 उधार”</span>. The bot prices it from the product list, splits what was paid from what is owed (<span lang="mr" class="deva">उधार</span>), saves it to the Sheet and posts it to the packing team. A ₹5,000-a-month SaaS was too expensive for the first customer, so it runs with no server at all.</p>
+        <ul class="points">
+          <li>Google Apps Script with a Google Sheet as the database, so hosting costs nothing. Sarvam AI handles speech-to-text and turns the order into structured JSON, at roughly ₹0.04 for a typed order and ₹0.16 for a voice note.</li>
+          <li>Handles part payments, returns, corrections sent as a reply, advance bookings and bus or courier dispatch. It also sends a daily report and a weekly list of credit owed.</li>
+          <li>Monthly usage caps and cost tracking, and alerts when the AI credit runs low. A Node test harness simulates Sheets, Telegram and Sarvam.</li>
+        </ul>
+        <ul class="tags"><li>Google Apps Script</li><li>Google Sheets</li><li>Telegram Bot API</li><li>Sarvam AI</li><li>Speech-to-text</li><li>Node tests</li></ul>
+        <p class="links"><a href="case-studies/shop-order-bot/">Case study: cost and market</a></p>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-side">
+        <img src="assets/icons/matrimony-bot.svg" width="88" height="88" alt="" class="ico" loading="lazy">
+        <p class="status"><span class="dot testing"></span>In pilot</p>
+      </div>
+      <div class="case-body">
+        <h3>Matrimony Match Bot</h3>
+        <p class="kicker">Private matchmaking for community groups, with गुण मिलन</p>
+        <p>For a <span lang="mr" class="deva">वधू-वर सूचक मंडळ</span> that collects biodatas over WhatsApp. Families paste a biodata in whatever format they already use. The bot reads it and asks only the 2–5 questions it couldn’t answer. It then scores every possible pair out of 100, with reasons each way. The admin decides what each family sees, and contact details are shared only with the consent of the family they belong to.</p>
+        <ul class="points">
+          <li>A rule-based Marathi biodata parser handles numbered forms, ◼️ lists, emoji lists and free text, including notes such as “no मकर rashi”. An LLM is optional.</li>
+          <li>Ashtakoota गुण मिलन calibrated against a printed panchang table: 614 of 614 transcribed cells and 508 of 508 dosha codes match.</li>
+          <li>Hard filters both ways, legal minimum ages, a review queue for the admin, permanently closed pairs, DPDP consent and deletion, and Marathi manuals for families and admins.</li>
+        </ul>
+        <dl class="scale">
+          <div><dd>269</dd><dt>automated checks</dt></div>
+          <div><dd>₹0</dd><dt>hosting</dt></div>
+          <div><dd>2–5</dd><dt>questions per biodata</dt></div>
+        </dl>
+        <ul class="tags"><li>Google Apps Script</li><li>Google Sheets</li><li>Telegram Bot API</li><li>Sarvam AI</li><li>Rule-based NLP</li><li>Node tests</li></ul>
+        <p class="links"><a href="case-studies/matrimony-bot/">Case study: cost and market</a></p>
       </div>
     </article>
 
