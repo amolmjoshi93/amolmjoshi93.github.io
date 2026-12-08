@@ -196,13 +196,36 @@
       </div>
     </article>
 
+    <article class="case">
+      <div class="case-side">
+        <img src="assets/icons/garage-bot.svg" width="88" height="88" alt="" class="ico" loading="lazy">
+        <p class="status"><span class="dot testing"></span>In testing</p>
+      </div>
+      <div class="case-body">
+        <h3>Garage Service Diary Bot</h3>
+        <p class="kicker">Job cards, bills, udhaar and dues for a two-wheeler garage, in Marathi, Hindi or English</p>
+        <p>For a small two-wheeler garage run by an owner and two or three mechanics. A mechanic sends the bike number, and the bot shows what was replaced on earlier visits and what is due now. Work is typed the way it is said in the garage, such as <span lang="mr" class="deva">“ऑइल बदलले 380”</span> or <span lang="mr" class="deva">“मजुरी 200”</span>, and becomes the job card. The bill is closed by cash, UPI, part payment or <span lang="mr" class="deva">उधार</span>, and a WhatsApp button sends it to the customer. Like the other bots, it runs on a Google Sheet with no server.</p>
+        <ul class="points">
+          <li>Whether a part needs replacing, servicing or a check comes from the km and days in the garage’s own part-life table, judged only on parts recorded for that bike. Nothing is guessed.</li>
+          <li>Parts bought on the vendor’s credit or with a mechanic’s own money become dues, paid off by button. An evening report shows bills, cash and UPI received, who holds the cash, udhaar and an approximate profit.</li>
+          <li>Pending work, a “bike ready” step, and customers who link their Telegram number to see their bike’s status. The AI never decides an amount. The same rules now run offline as Garage mode in Vehicle Service Tracker.</li>
+        </ul>
+        <dl class="scale">
+          <div><dd>772</dd><dt>automated checks</dt></div>
+          <div><dd>₹0</dd><dt>hosting</dt></div>
+          <div><dd>3</dd><dt>languages, per person</dt></div>
+        </dl>
+        <ul class="tags"><li>Google Apps Script</li><li>Google Sheets</li><li>Telegram Bot API</li><li>Sarvam AI (optional)</li><li>Node tests</li></ul>
+      </div>
+    </article>
+
     <h3 class="sub">Also built</h3>
     <div class="grid">
       <article class="card">
         <img src="assets/icons/vehicle.webp" width="48" height="48" alt="" class="ico" loading="lazy">
         <h4><a href="https://www.indusappstore.com/apps/auto-and-vehicles/vehicle-service-tracker/com.apnaprogrammer.vehicleservicetracker/?page=details&amp;id=com.apnaprogrammer.vehicleservicetracker" rel="noopener">Vehicle Service Tracker <span aria-hidden="true">↗</span></a></h4>
-        <p>Service history, maintenance schedules, insurance and document expiry, fuel economy, trips and tyres for every vehicle you own, with local reminders.</p>
-        <p class="meta">React Native · Expo · TypeScript</p>
+        <p>Service history, maintenance schedules, insurance and document expiry, fuel economy, trips and tyres for every vehicle you own, with local reminders. Garage mode adds offline books for a garage, in Marathi, Hindi or English: job cards, bills, udhaar, dues and WhatsApp service reminders.</p>
+        <p class="meta">React Native · Expo · TypeScript · SQLite</p>
       </article>
       <article class="card">
         <img src="assets/icons/inventory.webp" width="48" height="48" alt="" class="ico" loading="lazy">
