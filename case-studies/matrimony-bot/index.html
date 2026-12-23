@@ -41,10 +41,10 @@
     <h1>Matrimony Match Bot: matchmaking where the <em>admin decides.</em></h1>
     <p class="lede">A Telegram bot for a <span lang="mr" class="deva">वधू-वर सूचक मंडळ</span>, a community matchmaking group. Families paste the biodata they already forward on WhatsApp. The bot reads it, asks only what is missing and scores every possible pair with reasons, including गुण मिलन. The admin chooses what each family sees and when contacts are exchanged.</p>
     <dl class="facts">
-      <div><dt>Hosting</dt><dd>₹0</dd></div>
+      <div><dt>Hosting, Sheet version</dt><dd>₹0</dd></div>
       <div><dt>Questions per biodata</dt><dd>2–5</dd></div>
       <div><dt>Panchang cells matched</dt><dd>614/614</dd></div>
-      <div><dt>Automated checks</dt><dd>269</dd></div>
+      <div><dt>Automated checks</dt><dd>580+</dd></div>
     </dl>
   </div>
 
@@ -62,14 +62,15 @@
       <div>
         <ol>
           <li><strong>Join and consent.</strong> A family joins with a code and accepts the group’s terms. Nothing is stored before that, and the terms version and time are recorded.</li>
-          <li><strong>Paste the biodata.</strong> A rule-based parser reads dates, heights, income, horoscope fields, sub-caste, diet, contacts and partner expectations. It also reads notes such as “please, no मकर rashi” or “no village matches”. The family checks what was read before anything is saved.</li>
+          <li><strong>Paste the biodata.</strong> A rule-based parser reads dates, heights, income, horoscope fields, sub-caste, diet, contacts and partner expectations. A PDF, Word file, photo or scan works too. It also reads notes such as “please, no मकर rashi” or “no village matches”. The family checks what was read before anything is saved.</li>
           <li><strong>Only the missing questions.</strong> Usually 2–5, different for brides and grooms. Every answer is confirmed with ✅, and replying to an earlier question corrects that answer.</li>
           <li><strong>Preferences.</strong> Each expectation is marked 🔒 Must, ⭐ Prefer or “doesn’t matter”.</li>
           <li><strong>Matching.</strong> Hard filters are applied both ways: gender, legal minimum age (21 for men, 18 for women), Must preferences and same gotra. Each remaining pair gets a score out of 100 with ✔/✗ reasons for each side. The score weighs preferences, written expectations, lifestyle, values and गुण मिलन.</li>
           <li><strong>Admin review.</strong> Each pair reaches the admin first. The admin sends it to both families, to one side, or to nobody. Families see a card with no name, phone or address.</li>
           <li><strong>Contacts by consent.</strong> A family’s contact is shared only with that family’s own consent: their 👍 on the match, or a standing “admin may share” choice. A 👎 closes the pair for good.</li>
         </ol>
-        <p>Admins can also add profiles for parents who aren’t on Telegram and hand them over later with a one-time link. They can review a profile’s full history, and close or reopen pairs. Families and admins each have a versioned manual.</p>
+        <p>Admins can also add profiles for parents who aren’t on Telegram and hand them over later with a one-time link. They can review a profile’s full history, and close or reopen pairs. Families and admins each have a versioned manual in Marathi, Hindi and English.</p>
+        <p><strong>Self-check.</strong> A bride, groom or parent can also use the bot alone. They save their own profile, then paste any biodata they receive and get a private report: score, reasons, warnings and गुण मिलन. The pasted biodata isn’t stored. A shortlisted one leaves only a short summary, deleted after 30 days.</p>
       </div>
     </section>
 
@@ -87,10 +88,11 @@
       <div>
         <ul class="points">
           <li><strong>Admin-mediated, not a marketplace.</strong> In a trust-based group, the organiser’s judgement is the product. The bot does the reading and scoring; a person decides who sees whom.</li>
-          <li><strong>Rules first, AI optional.</strong> The parser handles the group’s real formats without an LLM, so biodatas don’t have to be sent to a third-party AI model, and the cost per profile is usually zero. An LLM can be switched on with a monthly cap for unusual formats.</li>
+          <li><strong>Rules first, AI optional.</strong> The parser handles the group’s real formats without an LLM, so a biodata pasted as text doesn’t have to go to a third-party AI model, and the cost per profile is usually zero. An LLM can be switched on with a monthly cap for unusual formats. PDFs and photos are the exception: they are read by Sarvam’s document service.</li>
           <li><strong>Consent lives with the data.</strong> Each profile records its consent, source and terms version, and the bot refuses to share a contact without that family’s own consent. <code>/delete</code> and <code>/leave</code> erase the data and keep only IDs and dates for the audit trail.</li>
           <li><strong>Fewer questions, more confirmations.</strong> Pilot feedback was that the bot asked too much and didn’t confirm answers. Questions now depend on what the biodata already says, and each answer is acknowledged.</li>
           <li><strong>The Sheet stays readable.</strong> Every profile, pair, score and response is a row the admin can inspect or correct, with dropdowns on coded columns.</li>
+          <li><strong>One codebase, two ways to host it.</strong> Setting up a Sheet for every group doesn’t scale, so I also built a server that runs the same bot code for many groups. Each group is a separate workspace, its data encrypted at rest, with one web panel to manage them all. Admins and families only need Telegram.</li>
         </ul>
       </div>
     </section>
@@ -105,10 +107,11 @@
             <tr><td>Messaging</td><td>Telegram Bot API</td><td class="num">₹0</td></tr>
             <tr><td>Biodata read by the rules</td><td>Runs inside Apps Script</td><td class="num">₹0</td></tr>
             <tr><td>Biodata read by the LLM (optional)</td><td>≈2,500 input + 600 output tokens on Sarvam 105B (₹10 / ₹25 per 1M)</td><td class="num">≈₹0.04</td></tr>
+            <tr><td>PDF or photo read by Document AI (optional)</td><td>Sarvam Document AI, per page</td><td class="num">≈₹0.50</td></tr>
           </tbody>
-          <tfoot><tr><td colspan="2">Worst case at the default cap of 300 AI reads a month</td><td class="num">≈₹12 + GST</td></tr></tfoot>
+          <tfoot><tr><td colspan="2">Worst case at the default cap of 300 AI reads a month, text only</td><td class="num">≈₹12 + GST</td></tr></tfoot>
         </table>
-        <p class="note">These are estimates from the prompt size and Sarvam’s published rates; the LLM rate is introductory pricing through the end of 2026. Matching, गुण मिलन and messaging use no paid services. For a group, the main cost is the admin’s time, and the review queue and ready-made messages are built to cut that.</p>
+        <p class="note">The ₹0 hosting is for a group running its own Sheet; the shared server runs many groups on one small machine. These are estimates from the prompt size and Sarvam’s published rates; the LLM rate is introductory pricing through the end of 2026. Matching, गुण मिलन and messaging use no paid services. For a group, the main cost is the admin’s time, and the review queue and ready-made messages are built to cut that.</p>
       </div>
     </section>
 
@@ -132,7 +135,7 @@
       <div>
         <ul class="points">
           <li>Learn from the pilot group which reasons and scores admins actually trust, and tune the weights.</li>
-          <li>Package the setup so a new group can start from a template.</li>
+          <li>Bring more groups onto the shared server, now that a new one starts from a form instead of a Sheet setup.</li>
         </ul>
       </div>
     </section>
@@ -143,7 +146,7 @@
         <ul class="points sources">
           <li><a href="https://redseer.com/articles/whos-winning-in-indias-dating-matrimony-market-and-where-are-the-opportunities-for-platforms-and-investors/" rel="noopener">Redseer, India’s dating and matrimony market</a> (Dec 2025): offline matrimony ₹4.5–5k crore in 2025 at 4–5% CAGR; online matrimony ₹1.2–1.4k crore.</li>
           <li><a href="https://dailypioneer.com/business/52-lakh-weddings-to-drive-rs-75-lakh-crore-business-cait" rel="noopener">The Pioneer, citing CAIT</a>: about 52 lakh weddings in the 2026 season from 21 November.</li>
-          <li><a href="https://docs.sarvam.ai/api/pricing" rel="noopener">Sarvam AI pricing</a>: Sarvam 105B ₹10 / ₹25 per 1M tokens, introductory through 2026. Checked 5 Dec 2026.</li>
+          <li><a href="https://docs.sarvam.ai/api/pricing" rel="noopener">Sarvam AI pricing</a>: Sarvam 105B ₹10 / ₹25 per 1M tokens, introductory through 2026. Checked 23 Dec 2026.</li>
           <li><a href="https://developers.google.com/apps-script/guides/services/quotas" rel="noopener">Google Apps Script quotas</a>.</li>
         </ul>
         <p class="note">The examples are generic. No member’s biodata or personal details appear on this page.</p>

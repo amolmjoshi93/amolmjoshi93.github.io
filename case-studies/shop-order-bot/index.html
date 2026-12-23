@@ -39,7 +39,7 @@
     <a class="back" href="/#work">← Selected work</a>
     <p class="eyebrow" style="margin-top:1.25rem">Case study · Google Apps Script · Telegram · Sarvam AI · In pilot</p>
     <h1>Shop Order Bot: phone orders into a ledger, with <em>no server.</em></h1>
-    <p class="lede">A Telegram bot for small businesses that take orders by phone and WhatsApp in Marathi and Hindi. A voice note or a dictated line becomes a priced order with its paid and owed amounts, saved to a Google Sheet and sent to the packing team.</p>
+    <p class="lede">A Telegram bot for small businesses that take orders by phone and WhatsApp in Marathi, Hindi or English. A voice note or a dictated line becomes a priced order with its paid and owed amounts, saved to a Google Sheet and sent to the packing team.</p>
     <dl class="facts">
       <div><dt>Hosting</dt><dd>₹0</dd></div>
       <div><dt>Per typed order</dt><dd>≈₹0.04</dd></div>
@@ -74,7 +74,8 @@
           <li>The customer is matched to the <strong>Customers</strong> tab. When a name could be two people, the bot asks with buttons.</li>
           <li>The order is saved, confirmed back to the associate, and posted to the packing group with ✅ packed and 🚚 dispatched buttons.</li>
         </ol>
-        <p>It also handles returns (as a refund, credit or replacement), corrections sent as a reply to the confirmation, advance bookings, and bus or courier dispatch with transport charges. It sends the owner a daily report and a weekly list of credit owed. Commands such as <code>/udhaar</code>, <code>/cash</code>, <code>/pending</code> and <code>/bill</code> answer the owner’s everyday questions. Owners, order-takers and packers each have a manual in Marathi.</p>
+        <p>It also handles returns (as a refund, credit or replacement), corrections sent as a reply to the confirmation, advance bookings, and bus or courier dispatch with transport charges. It sends the owner a daily report and a weekly list of credit owed. Commands such as <code>/udhaar</code>, <code>/cash</code>, <code>/pending</code> and <code>/bill</code> answer the owner’s everyday questions. Owners, order-takers and packers each have a manual in Marathi, Hindi and English.</p>
+        <p><strong>Farm labour, all year.</strong> Growers need the bot after the season too. A supervisor sends attendance, work per plot, advances and expenses in one voice note. The bot works out daily and monthly wages, sends the owner a pay sheet with “paid” buttons and a WhatsApp payslip, and reports the cost of each plot. With order taking switched off, it runs as a labour-only bot.</p>
       </div>
     </section>
 
@@ -83,7 +84,7 @@
       <div>
         <ul class="points">
           <li><strong>The Sheet is the database and the admin panel.</strong> The owner already understands a spreadsheet, so he can correct an order or a price without me. Apps Script runs next to the data, so there’s nothing to host or patch.</li>
-          <li><strong>Telegram, not the WhatsApp Business API.</strong> Bots are free, voice notes and inline buttons work out of the box, and a group works as the packing team’s queue. WhatsApp would have added per-conversation fees and template approvals.</li>
+          <li><strong>Telegram, not the WhatsApp Business API.</strong> Bots are free, voice notes and inline buttons work out of the box, and a group works as the packing team’s queue. WhatsApp would have added template approvals and per-message fees. Since 1 October 2026 those fees also cover ordinary replies, after the first 1,000 a month on each number.</li>
           <li><strong>The LLM extracts and rules decide.</strong> The model never calculates money. Prices come from the Sheet, amounts are checked against the words spoken, and anything uncertain is flagged for a human rather than guessed.</li>
           <li><strong>Cost controls built in.</strong> Token and audio use are logged per month with an estimated cost, there is a monthly cap, and the owner is alerted when the AI credit runs low.</li>
           <li><strong>Tested without Google.</strong> A Node harness simulates Sheets, Telegram and Sarvam, so the whole flow runs as plain <code>node</code> tests before each deploy.</li>
@@ -135,7 +136,7 @@
       <div>
         <ul class="points">
           <li>Turning the pilot into a product several businesses can use, each with its own Sheet and bot.</li>
-          <li>A version for mango products, with seasonal stock and advance bookings at its centre.</li>
+          <li>A version for mango products, with seasonal stock and advance bookings at its centre. The farm-labour half of it is built.</li>
         </ul>
       </div>
     </section>
@@ -144,8 +145,9 @@
       <h2>Sources</h2>
       <div>
         <ul class="points sources">
-          <li><a href="https://docs.sarvam.ai/api/pricing" rel="noopener">Sarvam AI pricing</a>: Sarvam 105B ₹10 / ₹25 per 1M tokens (introductory, through 2026); speech-to-text ₹0.49 per minute; ₹100 signup credit. Checked 5 Dec 2026.</li>
+          <li><a href="https://docs.sarvam.ai/api/pricing" rel="noopener">Sarvam AI pricing</a>: Sarvam 105B ₹10 / ₹25 per 1M tokens (introductory, through 2026); speech-to-text ₹0.49 per minute; ₹100 signup credit. Checked 23 Dec 2026.</li>
           <li><a href="https://developers.google.com/apps-script/guides/services/quotas" rel="noopener">Google Apps Script quotas</a>: 20,000 URL Fetch calls a day on consumer accounts.</li>
+          <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" rel="noopener">Meta, WhatsApp Business Platform pricing</a>: per-message charges, and 1,000 free service messages a month per number from 1 October 2026.</li>
           <li><a href="https://www.investindia.gov.in/team-india-blogs/modernization-kirana-stores-india" rel="noopener">Invest India, Modernization of kirana stores</a>: about 13 million kirana and neighbourhood stores.</li>
           <li><a href="https://www.cbinsights.com/research/kirana-store-india-retail" rel="noopener">CB Insights, India’s kirana stores</a>: estimates of 12–20 million.</li>
         </ul>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use cases on open source · Amol Joshi</title>
+<meta name="description" content="Five things I can build for a client on proven open-source projects: a WhatsApp team inbox, multi-site cameras, local search, codebase takeover and faster Rails reports. With running costs and limits.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://amolmjoshi93.github.io/use-cases/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Use cases on open source">
+<meta property="og:description" content="Five things I can build for a client on proven open-source projects: a WhatsApp team inbox, multi-site cameras, local search, codebase takeover and faster Rails reports. With running costs and limits.">
+<meta property="og:url" content="https://amolmjoshi93.github.io/use-cases/">
+<meta property="og:image" content="https://amolmjoshi93.github.io/assets/og.png">
+<link rel="preload" href="../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Amol Joshi, home">Amol Joshi</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+  <nav id="site-nav" aria-label="Primary">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#stack">Stack</a>
+    <a href="/blogs/">Blog</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="study-hero wrap">
+    <a class="back" href="/#use-cases">← Home</a>
+    <p class="eyebrow" style="margin-top:1.25rem">Use cases · Proposals, not finished work</p>
+    <h1>Five things I can build on <em>open source.</em></h1>
+    <p class="lede">For some needs, a good open-source project already does the hard part. The work left is fitting it to one business: its language, its data, its rules. None of these five is built yet. Each one says what the project gives you, what I would add, what it costs to run and where it stops.</p>
+  </div>
+
+  <div class="study wrap">
+    <section>
+      <h2>How I chose</h2>
+      <div>
+        <p>I started from 20 projects I follow on GitHub and kept the ones that solve a problem my clients could have and pass four tests:</p>
+        <ul class="points">
+          <li>it is maintained, with changes in December 2026;</li>
+          <li>its licence allows client work without extra conditions;</li>
+          <li>a client can run it on their own account or server and keep their data;</li>
+          <li>it doesn’t put the client at risk, such as a blocked WhatsApp number or payments that can’t be relied on.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="whatsapp">
+      <h2>WhatsApp</h2>
+      <div>
+        <p class="title">One WhatsApp number, a whole team answering</p>
+        <p class="proposal">Built on <a href="https://github.com/ArnasDon/wacrm" rel="noopener">wacrm</a> · MIT licence</p>
+        <p>A school in admission season, a clinic or a busy shop gets its enquiries on one phone. Whoever holds the phone answers, nobody knows what was promised, and some people never get a reply.</p>
+        <p>I would set up a shared inbox where each chat has an owner, a status and notes, and every enquiry moves through stages such as new, visited and admitted.</p>
+        <h3>Already in the project</h3>
+        <ul class="points">
+          <li>Shared inbox on the official WhatsApp Business API, with contacts, tags, pipelines and roles.</li>
+          <li>Broadcasts with approved templates, and automations triggered by a message, a keyword or a schedule.</li>
+          <li>AI-drafted replies from the client’s own FAQ, with handoff to a person, plus an API and webhooks.</li>
+        </ul>
+        <h3>What I would add</h3>
+        <ul class="points">
+          <li>Marathi and Hindi screens. The project ships in English, Korean, Portuguese and Spanish.</li>
+          <li>Stages, fields and templates for the business, and an import of its existing contacts.</li>
+          <li>A link to the system it already uses, such as enquiries flowing into a school’s admissions list.</li>
+        </ul>
+        <p><strong>Running cost.</strong> The software is free. Meta charges per message: in India ₹0.115 for a utility message and ₹0.8631 for a marketing one, before GST. Replies are free up to 1,000 a month per number, then ₹0.115 each. So 3,000 replies and 500 utility messages come to about ₹290 a month, plus hosting and the database.</p>
+        <p><strong>Limits.</strong> The number has to move to the Business API, and starting a conversation needs a template Meta has approved. It suits a team. One person with one phone is better served by the free WhatsApp Business app.</p>
+      </div>
+    </section>
+
+    <section id="cameras">
+      <h2>Cameras</h2>
+      <div>
+        <p class="title">Every site’s cameras on one page</p>
+        <p class="proposal">Built on <a href="https://github.com/AlexxIT/go2rtc" rel="noopener">go2rtc</a> · MIT licence</p>
+        <p>An owner with a shop, a godown and a farm, or a trust with several halls, ends up with a different app for each camera brand and no single view.</p>
+        <p>I would put a small computer at each site to collect its cameras, and one private web page that shows them all, live, on a phone or a laptop.</p>
+        <h3>Already in the project</h3>
+        <ul class="points">
+          <li>Reads cameras of many brands over standard protocols such as RTSP and ONVIF, and plays them in a browser with very little delay.</li>
+          <li>One small program for Windows, Linux or a Raspberry Pi, with nothing else to install.</li>
+          <li>Two-way audio on cameras that support it.</li>
+        </ul>
+        <h3>What I would add</h3>
+        <ul class="points">
+          <li>A page with sites, camera names and a login for each person, and alerts when a camera goes offline.</li>
+          <li>A private network between sites, so no camera is open to the internet.</li>
+          <li>For cameras that turn and support ONVIF control, saved positions and a timed patrol. go2rtc handles the video only, so this part is mine to write.</li>
+        </ul>
+        <p><strong>Running cost.</strong> No licence or per-camera fee. Each site needs a small computer that stays on and enough upload speed for the cameras being watched.</p>
+        <p><strong>Limits.</strong> Live view only: recording needs a separate tool and storage. go2rtc’s own control page must never be public, because whoever reaches it can take over the server. People on camera should be told about it.</p>
+      </div>
+    </section>
+
+    <section id="local-search">
+      <h2>Local search</h2>
+      <div>
+        <p class="title">Show a shop where it ranks on the map</p>
+        <p class="proposal">Built on <a href="https://github.com/every-app/open-seo" rel="noopener">OpenSEO</a> · MIT licence</p>
+        <p>A shop near a railway station lives on “near me” searches, but its owner can’t see where it appears once the customer is two streets away.</p>
+        <p>I would check the shop’s rank from a grid of points around it, compare its Google profile with the top competitors, fix what is missing, and repeat the same check later to see what moved.</p>
+        <h3>Already in the project</h3>
+        <ul class="points">
+          <li>Rank at each point of a map grid, competitor profiles, reviews, and whether a listing is claimed.</li>
+          <li>City-level keyword volumes, rank tracking and website audits.</li>
+          <li>A server that lets an AI assistant run the checks and draft the report.</li>
+        </ul>
+        <h3>What I would add</h3>
+        <ul class="points">
+          <li>A one-page report in Marathi or Hindi that an owner can act on.</li>
+          <li>A monthly before-and-after comparison.</li>
+          <li>The fixes themselves: categories, hours, photos, replies to reviews and a fast page for the shop.</li>
+        </ul>
+        <p><strong>Running cost.</strong> The software is free to self-host. The search data comes from DataForSEO and is paid per request, with a $50 minimum top-up. A reseller the project supports sells the same data without the minimum.</p>
+        <p><strong>Limits.</strong> Nobody can promise a position on Google. What this gives is a measured starting point and a measured change.</p>
+      </div>
+    </section>
+
+    <section id="takeover">
+      <h2>Old codebases</h2>
+      <div>
+        <p class="title">Take over a codebase nobody can explain</p>
+        <p class="proposal">Built on <a href="https://github.com/Graphify-Labs/graphify" rel="noopener">Graphify</a> · Apache 2.0 licence</p>
+        <p>The developer has left, the documentation is old, and every change breaks something else. New owners often pay for a rewrite because nobody can say what the current code does.</p>
+        <p>I would start with a map: what calls what, which parts everything depends on, and where the risk sits. Then the first fixes and upgrades, in small reviewed steps. I have led this kind of work on production Rails, including an upgrade from Rails 6.1 to 7.2.</p>
+        <h3>Already in the project</h3>
+        <ul class="points">
+          <li>A graph of the whole codebase that can be searched and questioned. It covers about 40 languages, including Ruby.</li>
+          <li>Each link is marked as read from the code or inferred, so a guess is never passed off as fact.</li>
+          <li>For the changes, <a href="https://github.com/garrytan/gstack" rel="noopener">gstack</a> (MIT licence) adds AI review steps and tests in a real browser.</li>
+        </ul>
+        <h3>What I would add</h3>
+        <ul class="points">
+          <li>A written handover: how the system works, what is risky, and what to do first.</li>
+          <li>Tests around the parts that earn money, before anything is changed.</li>
+          <li>The upgrade or repair plan, and the work itself.</li>
+        </ul>
+        <p><strong>Running cost.</strong> Both tools are free. Code is mapped on my own machine and isn’t uploaded for that step. The AI review does send code to an AI provider, so it is used only if the client agrees.</p>
+        <p><strong>Limits.</strong> A map shows structure, not intent. Business rules still have to be confirmed with the people who use the system.</p>
+      </div>
+    </section>
+
+    <section id="rails-reports">
+      <h2>Rails reports</h2>
+      <div>
+        <p class="title">Reports that stop slowing the app down</p>
+        <p class="proposal">Built on <a href="https://github.com/scenic-views/scenic" rel="noopener">Scenic</a> · MIT licence</p>
+        <p>Dashboards are quick at first. A few years of data later, the fee-dues or monthly sales page takes many seconds and slows everyone else down.</p>
+        <p>I would move the heavy queries into PostgreSQL views, with the slowest ones stored ready-made and refreshed on a schedule, so the page reads a finished result.</p>
+        <h3>Already in the project</h3>
+        <ul class="points">
+          <li>Database views kept as versioned SQL files, with migrations that can be rolled back.</li>
+          <li>Materialized views that can be indexed, and refreshed whenever the app asks.</li>
+          <li>Views that behave like ordinary Rails models, so the rest of the app hardly changes.</li>
+        </ul>
+        <h3>What I would add</h3>
+        <ul class="points">
+          <li>Measurements first, to find the few queries that cause most of the delay.</li>
+          <li>A refresh schedule for each report, and an “as of” time on the page.</li>
+          <li>Tests that compare the new numbers with the old report before switching over.</li>
+        </ul>
+        <p><strong>Running cost.</strong> Nothing extra. It is a Ruby gem that uses the PostgreSQL database the app already has.</p>
+        <p><strong>Limits.</strong> Stored results are as old as their last refresh, so live balances should stay as normal queries. It works with PostgreSQL out of the box; other databases need a third-party adapter.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Talk to me</h2>
+      <div>
+        <p>If one of these is close to what you need, tell me about your business and what you use today. I’ll say honestly whether open source fits or whether an existing product would be cheaper.</p>
+        <p><a href="mailto:amolmjoshi93@gmail.com">amolmjoshi93@gmail.com</a></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <div>
+        <ul class="points sources">
+          <li>Features, licences and limits are from each project’s own repository, linked above. Checked 23 Dec 2026.</li>
+          <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" rel="noopener">Meta, WhatsApp Business Platform pricing</a>: per-message charges, and 1,000 free service messages a month per number from 1 October 2026.</li>
+          <li><a href="https://www.business-standard.com/world-news/whatsapp-business-pricing-changes-from-today-what-indian-firms-should-know-126100100165_1.html" rel="noopener">Business Standard</a> and <a href="https://www.freepressjournal.in/tech/how-much-does-india-have-to-pay-for-whatsapp-messages-from-october-1" rel="noopener">Free Press Journal</a>: Meta’s rates for India.</li>
+          <li><a href="https://github.com/every-app/open-seo/blob/main/docs/DATAFORSEO_API_KEY.md" rel="noopener">OpenSEO, data costs</a>: DataForSEO’s minimum top-up and the reseller option.</li>
+        </ul>
+        <p class="note">I am not affiliated with any of these projects. Their names belong to their owners.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Amol Joshi</p>
+  <p><a href="/#contact">Get in touch</a></p>
+</footer>
+<script src="../assets/menu.js" defer></script>
+</body>
+</html>

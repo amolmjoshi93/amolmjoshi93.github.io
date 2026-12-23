@@ -45,8 +45,8 @@
     <p class="lede">I’m an AI-first product owner and AI solution architect. I design, architect and ship AI-enabled web and mobile products end to end, from the product decisions and system design to LLM features in production and the store listing, with AI coding agents in my daily workflow. Behind that are 11 years of engineering and technical leadership on B2B SaaS, fintech and field-service products, including leading a team of 10 at UtilizeCore.</p>
     <dl class="facts">
       <div><dt>Years in software</dt><dd>11</dd></div>
-      <div><dt>Products below</dt><dd>12</dd></div>
-      <div><dt>Commits across them</dt><dd>1,900+</dd></div>
+      <div><dt>Products below</dt><dd>14</dd></div>
+      <div><dt>Commits across them</dt><dd>2,300+</dd></div>
       <div><dt>Apps in stores</dt><dd>5</dd></div>
     </dl>
   </section>
@@ -54,7 +54,7 @@
   <section id="work" class="wrap" aria-labelledby="work-h">
     <div class="sect">
       <h2 id="work-h">Selected work</h2>
-      <p>The source for these is private, so each one links to the live product where there is one.</p>
+      <p>The source for most of these is private, so each one links to the live product where there is one.</p>
     </div>
 
     <article class="case">
@@ -65,19 +65,19 @@
       <div class="case-body">
         <h3>Smart School</h3>
         <p class="kicker">Multi-tenant school management platform</p>
-        <p>One deployment serves many schools, each on its own subdomain with its own branding, roles, data and billing. It covers admissions, attendance, timetabling, homework, exams and report cards, fee collection and parent communication. Lighter modes support solo tutors and field-service contractors.</p>
+        <p>One deployment serves many schools, each on its own subdomain with its own branding, roles, data and billing. It covers admissions, attendance, timetabling, homework, exams and report cards, fee collection and parent communication. A lighter mode supports solo tutors.</p>
         <ul class="points">
           <li>Two interfaces on one backend: server-rendered Hotwire, and a Vue 3 single-page app over a JSON API. Each account chooses which one it uses.</li>
           <li>Role-based access enforced on every action, endpoint and dashboard widget.</li>
-          <li>Online fee payments through Razorpay, plus GST invoicing, an add-on marketplace and metered SMS and WhatsApp.</li>
+          <li>Online fee payments through Razorpay, plus GST invoicing, metered SMS and WhatsApp, and self-service billing: a school picks, pays for, changes or cancels its own plan and add-ons.</li>
           <li>Realtime notifications through ActionCable, with Web Push for closed PWAs.</li>
           <li>AI lesson plans, homework grading with per-student feedback, and class insights. Every AI output passes automated checks and a teacher’s review before students see it.</li>
         </ul>
         <dl class="scale">
-          <div><dd>1,380+</dd><dt>commits</dt></div>
-          <div><dd>1,270+</dd><dt>spec files</dt></div>
-          <div><dd>440+</dd><dt>Vue components</dt></div>
-          <div><dd>220+</dd><dt>models</dt></div>
+          <div><dd>1,580+</dd><dt>commits</dt></div>
+          <div><dd>1,340+</dd><dt>spec files</dt></div>
+          <div><dd>490+</dd><dt>Vue components</dt></div>
+          <div><dd>240+</dd><dt>models</dt></div>
         </dl>
         <ul class="tags"><li>Rails 8.1</li><li>Vue 3</li><li>Pinia</li><li>PostgreSQL</li><li>Hotwire</li><li>Tailwind 4</li><li>Solid Queue</li><li>Razorpay</li><li>Kamal</li></ul>
         <p class="links"><a href="https://managemysmartschool.co.in" rel="noopener">managemysmartschool.co.in <span aria-hidden="true">↗</span></a> <a href="/blogs/projects/smart-school/">Engineering notes</a></p>
@@ -101,6 +101,7 @@
         <ul class="tags"><li>Rails 8.1</li><li>PostgreSQL</li><li>DeepSeek</li><li>Claude API</li><li>Hotwire</li><li>Tailwind</li><li>Razorpay</li><li>Solid Queue</li><li>Kamal</li></ul>
         <p class="links">
           <a href="https://positivenewsdaily.xyz" rel="noopener">positivenewsdaily.xyz <span aria-hidden="true">↗</span></a>
+          <a href="https://play.google.com/store/apps/details?id=com.apnaprogrammer.ainewsaggregator" rel="noopener">Google Play <span aria-hidden="true">↗</span></a>
           <a href="https://www.indusappstore.com/apps/news/positive-news-daily/com.apnaprogrammer.ainewsaggregator/?page=details&amp;id=com.apnaprogrammer.ainewsaggregator" rel="noopener">Indus Appstore <span aria-hidden="true">↗</span></a>
         </p>
       </div>
@@ -118,7 +119,7 @@
         <ul class="points">
           <li>Fully local data model with recurring transactions materialised on app start.</li>
           <li>Available in five languages: English, Hindi, Marathi, Gujarati and Bengali.</li>
-          <li>Covered by 50 Jest test files.</li>
+          <li>Covered by 55 Jest test files.</li>
         </ul>
         <ul class="tags"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Zustand</li><li>NativeWind</li><li>i18next</li><li>Jest</li></ul>
         <p class="links">
@@ -160,11 +161,12 @@
       </div>
       <div class="case-body">
         <h3>Shop Order Bot</h3>
-        <p class="kicker">Phone and WhatsApp orders into a Google Sheet, in Marathi and Hindi</p>
+        <p class="kicker">Phone and WhatsApp orders into a Google Sheet, in Marathi, Hindi or English</p>
         <p>For a small business whose associates take orders over the phone. They send the order to a Telegram bot as a voice note or a dictated line, such as <span lang="mr" class="deva">“देसाई कोथरूड तीन डझन हापूस 1000 फोनपे दिले 1700 उधार”</span>. The bot prices it from the product list, splits what was paid from what is owed (<span lang="mr" class="deva">उधार</span>), saves it to the Sheet and posts it to the packing team. A ₹5,000-a-month SaaS was too expensive for the first customer, so it runs with no server at all.</p>
         <ul class="points">
           <li>Google Apps Script with a Google Sheet as the database, so hosting costs nothing. Sarvam AI handles speech-to-text and turns the order into structured JSON, at roughly ₹0.04 for a typed order and ₹0.16 for a voice note.</li>
           <li>Handles part payments, returns, corrections sent as a reply, advance bookings and bus or courier dispatch. It also sends a daily report and a weekly list of credit owed.</li>
+          <li>A farm-labour module for growers: attendance, work per plot, advances and wages from one voice note, with a pay sheet on pay day. It keeps the bot useful after the mango season ends.</li>
           <li>Monthly usage caps and cost tracking, and alerts when the AI credit runs low. A Node test harness simulates Sheets, Telegram and Sarvam.</li>
         </ul>
         <ul class="tags"><li>Google Apps Script</li><li>Google Sheets</li><li>Telegram Bot API</li><li>Sarvam AI</li><li>Speech-to-text</li><li>Node tests</li></ul>
@@ -180,18 +182,19 @@
       <div class="case-body">
         <h3>Matrimony Match Bot</h3>
         <p class="kicker">Private matchmaking for community groups, with गुण मिलन</p>
-        <p>For a <span lang="mr" class="deva">वधू-वर सूचक मंडळ</span> that collects biodatas over WhatsApp. Families paste a biodata in whatever format they already use. The bot reads it and asks only the 2–5 questions it couldn’t answer. It then scores every possible pair out of 100, with reasons each way. The admin decides what each family sees, and contact details are shared only with the consent of the family they belong to.</p>
+        <p>For a <span lang="mr" class="deva">वधू-वर सूचक मंडळ</span> that collects biodatas over WhatsApp. Families paste a biodata in whatever format they already use, or send it as a PDF, Word file or photo. The bot reads it and asks only the 2–5 questions it couldn’t answer. It then scores every possible pair out of 100, with reasons each way. The admin decides what each family sees, and contact details are shared only with the consent of the family they belong to.</p>
         <ul class="points">
           <li>A rule-based Marathi biodata parser handles numbered forms, ◼️ lists, emoji lists and free text, including notes such as “no मकर rashi”. An LLM is optional.</li>
           <li>Ashtakoota गुण मिलन calibrated against a printed panchang table: 614 of 614 transcribed cells and 508 of 508 dosha codes match.</li>
-          <li>Hard filters both ways, legal minimum ages, a review queue for the admin, permanently closed pairs, DPDP consent and deletion, and Marathi manuals for families and admins.</li>
+          <li>Two ways to run it: a Google Sheet per group, or one multi-tenant server I host, where every group is a separate encrypted workspace and admins and families only ever use Telegram.</li>
+          <li>Hard filters both ways, legal minimum ages, a review queue for the admin, permanently closed pairs, DPDP consent and deletion, and manuals in Marathi, Hindi and English. A self-check mode lets a bride or groom score biodatas they receive, without storing them.</li>
         </ul>
         <dl class="scale">
-          <div><dd>269</dd><dt>automated checks</dt></div>
-          <div><dd>₹0</dd><dt>hosting</dt></div>
+          <div><dd>580+</dd><dt>automated checks</dt></div>
+          <div><dd>₹0</dd><dt>hosting, Sheet version</dt></div>
           <div><dd>2–5</dd><dt>questions per biodata</dt></div>
         </dl>
-        <ul class="tags"><li>Google Apps Script</li><li>Google Sheets</li><li>Telegram Bot API</li><li>Sarvam AI</li><li>Rule-based NLP</li><li>Node tests</li></ul>
+        <ul class="tags"><li>Google Apps Script</li><li>Google Sheets</li><li>Telegram Bot API</li><li>Sarvam AI</li><li>Rule-based NLP</li><li>Document AI</li><li>Node.js</li><li>SQLite</li><li>Kamal</li></ul>
         <p class="links"><a href="case-studies/matrimony-bot/">Case study: cost and market</a></p>
       </div>
     </article>
@@ -225,8 +228,8 @@
         <img src="assets/icons/vehicle.webp" width="48" height="48" alt="" class="ico" loading="lazy">
         <h4><a href="https://www.indusappstore.com/apps/auto-and-vehicles/vehicle-service-tracker/com.apnaprogrammer.vehicleservicetracker/?page=details&amp;id=com.apnaprogrammer.vehicleservicetracker" rel="noopener">Vehicle Service Tracker <span aria-hidden="true">↗</span></a></h4>
         <p class="card-status"><span class="dot testing"></span>Android · Garage mode in pilot</p>
-        <p>Service history, maintenance schedules, insurance and document expiry, fuel economy, trips and tyres for every vehicle you own, with local reminders. Garage mode adds offline books for a garage, in Marathi, Hindi or English: job cards, bills, udhaar, dues and WhatsApp service reminders. It stays quick with 2,000 vehicles and 13,000 jobs on one phone. Next: a shared version, so a garage’s mechanics see and update the same books.</p>
-        <p class="meta">React Native · Expo · TypeScript · SQLite</p>
+        <p>Service history, maintenance schedules, insurance and document expiry, fuel economy, trips and tyres for every vehicle you own, with local reminders. Garage mode adds offline books for a garage, in Marathi, Hindi or English: job cards, GST or plain bills as PDFs, a UPI QR to collect payment, udhaar, staff pay and WhatsApp reminders. It stays quick with 2,000 vehicles and 13,000 jobs on one phone. In testing: sharing one garage’s books across the mechanics’ phones, offline first.</p>
+        <p class="meta">React Native · Expo · TypeScript · SQLite · Supabase</p>
       </article>
       <article class="card">
         <img src="assets/icons/inventory.webp" width="48" height="48" alt="" class="ico" loading="lazy">
@@ -238,7 +241,7 @@
         <img src="assets/icons/duplicates.webp" width="48" height="48" alt="" class="ico" loading="lazy">
         <h4>Duplicate Image Finder</h4>
         <p class="card-status"><span class="dot testing"></span>Windows and Android · In testing</p>
-        <p>Finds exact and near-duplicate photos across JPEG, HEIC and PNG using perceptual hashing, then recommends the best copy to keep and says why. The Android app is a native port that scans the phone’s library offline and uses the system’s 30-day trash.</p>
+        <p>Finds exact and near-duplicate photos across JPEG, HEIC and PNG using perceptual hashing, then recommends the best copy to keep and says why. The Android app is a native port that scans the phone’s library offline and uses the system’s 30-day trash. It now also groups photos by person, with face matching done on the phone.</p>
         <p class="meta">Python · PySide6 · Kotlin · Jetpack Compose</p>
       </article>
       <article class="card">
@@ -259,7 +262,28 @@
         <p>Works out the real margin on a juice stall from cane cost, yield, power, rent and wages. Available in English, Hindi, Marathi and Gujarati, with PDF exports and a PWA.</p>
         <p class="meta">Rails 8.1 · Hotwire · Tailwind · RSpec</p>
       </article>
+      <article class="card">
+        <span class="ico glyph glyph-dsa" aria-hidden="true">{ }</span>
+        <h4><a href="https://amolmjoshi93.github.io/dsa-visualised/">DSA Visualised</a></h4>
+        <p>Data structures, searching and sorting explained with everyday pictures and live demos you can step through. Free, with no sign-up, and the source is public.</p>
+        <p class="meta">HTML · CSS · JavaScript, no dependencies</p>
+      </article>
     </div>
+  </section>
+
+  <section id="use-cases" class="wrap" aria-labelledby="uc-h">
+    <div class="sect">
+      <h2 id="uc-h">What I can build on open source</h2>
+      <p>Five needs where a good open-source project already does the hard part. These are proposals, not finished work.</p>
+    </div>
+    <dl class="stack uses">
+      <div><dt>WhatsApp</dt><dd><a href="use-cases/#whatsapp">One WhatsApp number, a whole team answering</a><span>A shared inbox with follow-ups, for schools, clinics and shops. Built on wacrm.</span></dd></div>
+      <div><dt>Cameras</dt><dd><a href="use-cases/#cameras">Every site’s cameras on one page</a><span>Live view in the browser across locations. Built on go2rtc.</span></dd></div>
+      <div><dt>Local search</dt><dd><a href="use-cases/#local-search">Show a shop where it ranks on the map</a><span>Local rank checks and site audits, paid per use. Built on OpenSEO.</span></dd></div>
+      <div><dt>Old codebases</dt><dd><a href="use-cases/#takeover">Take over a codebase nobody can explain</a><span>A map of the code before the first change. Built on Graphify and gstack.</span></dd></div>
+      <div><dt>Rails reports</dt><dd><a href="use-cases/#rails-reports">Reports that stop slowing the app down</a><span>Heavy dashboard queries moved into versioned database views. Built on Scenic.</span></dd></div>
+    </dl>
+    <p class="links"><a href="use-cases/">Read the five use cases</a></p>
   </section>
 
   <section id="experience" class="wrap" aria-labelledby="exp-h">
@@ -348,7 +372,7 @@
       <p>From production work at previous companies and the products above.</p>
     </div>
     <dl class="stack">
-      <div><dt>Backend</dt><dd>Ruby, Ruby on Rails (up to 8.1), REST APIs, Solid Queue, Solid Cache, microservices, event-driven architecture, multi-tenancy</dd></div>
+      <div><dt>Backend</dt><dd>Ruby, Ruby on Rails (up to 8.1), Node.js, Cloudflare Workers, Google Apps Script, REST APIs, Solid Queue, Solid Cache, microservices, event-driven architecture, multi-tenancy</dd></div>
       <div><dt>Data</dt><dd>PostgreSQL, MySQL, Redis, Apache Kafka, MongoDB, SQLite</dd></div>
       <div><dt>Frontend</dt><dd>Vue 3, React, TypeScript, Hotwire (Turbo and Stimulus), Tailwind CSS, PWAs</dd></div>
       <div><dt>Mobile</dt><dd>React Native, Expo, Zustand, native Android (Kotlin, Jetpack Compose, Java), Play and Indus releases</dd></div>
