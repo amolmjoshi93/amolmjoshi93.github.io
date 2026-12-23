@@ -192,3 +192,6 @@ h4 a:hover { text-decoration: underline; }
 .study h3 { font: 600 1.05rem/1.4 var(--sans); margin-top: .5rem; }
 .study .proposal { font-size: .84rem; color: var(--soft); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
 .study section > h2 + div > .title { font: 600 clamp(1.5rem, 3vw, 1.9rem)/1.2 var(--serif); color: var(--ink); }
+.card .card-link { margin-top: .6rem; font-weight: 500; }
+.study table + p, .study .points + p { margin-top: .2rem; }
+@media (max-width: 36rem) { .study table { font-size: .86rem; } .study td, .study th { padding-right: .5rem; } }

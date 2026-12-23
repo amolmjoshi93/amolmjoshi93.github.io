@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle Service Tracker — case study · Amol Joshi</title>
+<meta name="description" content="Case study: an offline Android app for vehicle owners that grew a full garage mode, with job cards, GST bills, udhaar and books shared across the mechanics’ phones.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://amolmjoshi93.github.io/case-studies/vehicle-service-tracker/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vehicle Service Tracker — case study">
+<meta property="og:description" content="Case study: an offline Android app for vehicle owners that grew a full garage mode, with job cards, GST bills, udhaar and books shared across the mechanics’ phones.">
+<meta property="og:url" content="https://amolmjoshi93.github.io/case-studies/vehicle-service-tracker/">
+<meta property="og:image" content="https://amolmjoshi93.github.io/assets/og.png">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Amol Joshi, home">Amol Joshi</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+  <nav id="site-nav" aria-label="Primary">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#stack">Stack</a>
+    <a href="/blogs/">Blog</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="study-hero wrap">
+    <a class="back" href="/#work">← Selected work</a>
+    <p class="eyebrow" style="margin-top:1.25rem">Case study · React Native · SQLite · Supabase · Garage mode in pilot</p>
+    <h1>A service diary that grew into a <em>garage’s books.</em></h1>
+    <p class="lede">It began as an offline app for looking after your own vehicles. Garage mode turns the same app into the books of a small garage: job cards, bills, credit, dues and staff pay, in Marathi, Hindi or English.</p>
+    <dl class="facts">
+      <div><dt>Version</dt><dd>0.8</dd></div>
+      <div><dt>Self-test checks</dt><dd>600+</dd></div>
+      <div><dt>Vehicles tested on one phone</dt><dd>2,000</dd></div>
+      <div><dt>Jobs tested on one phone</dt><dd>13,000</dd></div>
+    </dl>
+  </div>
+
+  <div class="study wrap">
+    <section>
+      <h2>Two kinds of user</h2>
+      <div>
+<p><strong>A vehicle owner</strong> wants to know what is due and when. The app keeps service history, insurance and document expiry, fuel, trips and tyres, and sends reminders from the phone itself.</p>
+<p><strong>A garage owner</strong> wants to know what was done on this bike last time, what to charge, and who still owes money. Most small garages keep that in a notebook, or in their heads.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Garage mode</h2>
+      <div>
+<ul class="points"><li><strong>Find the vehicle</strong> by the last four or six digits of its number, and see past visits and what is due now. That comes from the garage’s own part-life table and the bike’s history. Nothing is guessed.</li><li><strong>Job card to bill.</strong> Parts, labour, discount and pending work become a bill, either a GST invoice or a plain one, as a PDF.</li><li><strong>Getting paid.</strong> The bill comes with a UPI QR for the amount. Part payment and <span lang="mr" class="deva">उधार</span> are tracked, with reminders sent from the owner’s own WhatsApp.</li><li><strong>Dues.</strong> Parts bought on a vendor’s credit or with a mechanic’s own money are listed until they are paid.</li><li><strong>Staff pay.</strong> Fixed pay, daily pay and commission on labour, less advances.</li><li><strong>Reports.</strong> Bills, cash and UPI received, expenses and approximate profit for a day, a month or any dates.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Changes in December 2026</h2>
+      <div>
+<table><thead><tr><th>Version</th><th>What changed</th></tr></thead><tbody><tr><td>0.5</td><td>Garage mode, staff pay, GST and PDF bills, search by last digits, safer backup merging</td></tr><tr><td>0.6</td><td>Staff phones can share one garage, and bills show a UPI QR</td></tr><tr><td>0.7</td><td>Garage mode redesigned: plain words, four tabs and one clear next step on each job</td></tr><tr><td>0.8</td><td>A free plan, and a Pro plan with the first 30 days free. Garages that already used the app keep what they had.</td></tr></tbody></table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sharing without losing offline</h2>
+      <div>
+<p>A garage’s internet drops, so no screen can wait for a server. Every phone keeps the whole garage in its own database and syncs when it can. This part is built and in testing, and isn’t switched on in the store version yet.</p><ul class="points"><li><strong>Joining is one tap.</strong> The owner sends a WhatsApp link that works once, for 24 hours. The mechanic needs no account or password.</li><li><strong>Only changed fields are sent,</strong> so two people can work on one job without overwriting each other.</li><li><strong>Numbers never clash.</strong> Each staff phone has its own letter in job and invoice numbers, so two offline phones can’t issue the same one.</li><li><strong>The server decides what staff can see.</strong> Hiding a button in the app isn’t enough.</li><li><strong>Totals are worked out on each phone</strong> from the lines and payments, never copied across.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Design decisions</h2>
+      <div>
+<ul class="points"><li><strong>Never hold records hostage.</strong> Without a paid plan, jobs, bills, customers, credit and backups all stay free, and nothing already written is locked.</li><li><strong>Same rules as the bot.</strong> Garage mode follows the rules first tested in my Garage Service Diary Bot.</li><li><strong>Backups the owner controls.</strong> One ZIP holds the records, photos and PDFs, and restores on a new phone.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>What’s next</h2>
+      <div>
+<ul class="points"><li>Finish testing shared garages and switch them on in the store version.</li><li>Protect the owner’s online copy if the phone is lost. Today I move it by hand.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <div>
+<p><a href="https://www.indusappstore.com/apps/auto-and-vehicles/vehicle-service-tracker/com.apnaprogrammer.vehicleservicetracker/?page=details&amp;id=com.apnaprogrammer.vehicleservicetracker" rel="noopener">Vehicle Service Tracker on Indus Appstore</a></p><p class="note">The store version can be older than the version described here.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Amol Joshi</p>
+  <p><a href="/#contact">Get in touch</a></p>
+</footer>
+<script src="../../assets/menu.js" defer></script>
+</body>
+</html>

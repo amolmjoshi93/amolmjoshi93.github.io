@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duplicate Image Finder — case study · Amol Joshi</title>
+<meta name="description" content="Case study: a Windows and Android app that finds duplicate photos, recommends the copy to keep, and groups photos by person entirely on the device.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://amolmjoshi93.github.io/case-studies/duplicate-image-finder/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Duplicate Image Finder — case study">
+<meta property="og:description" content="Case study: a Windows and Android app that finds duplicate photos, recommends the copy to keep, and groups photos by person entirely on the device.">
+<meta property="og:url" content="https://amolmjoshi93.github.io/case-studies/duplicate-image-finder/">
+<meta property="og:image" content="https://amolmjoshi93.github.io/assets/og.png">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Amol Joshi, home">Amol Joshi</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+  <nav id="site-nav" aria-label="Primary">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#stack">Stack</a>
+    <a href="/blogs/">Blog</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="study-hero wrap">
+    <a class="back" href="/#work">← Selected work</a>
+    <p class="eyebrow" style="margin-top:1.25rem">Case study · Python · Kotlin · On-device ML · In testing</p>
+    <h1>Cleaning up photos <em>without uploading them.</em></h1>
+    <p class="lede">A Windows app and a native Android app that find duplicate and near-duplicate photos, recommend the best copy and say why. The Android app now also groups photos by person. It has no internet permission, so your photos can’t leave the phone through it.</p>
+    <dl class="facts">
+      <div><dt>Platforms</dt><dd>2</dd></div>
+      <div><dt>Android version</dt><dd>0.3</dd></div>
+      <div><dt>Internet permission on Android</dt><dd>None</dd></div>
+      <div><dt>Grouping precision on a public face set</dt><dd>100%</dd></div>
+    </dl>
+  </div>
+
+  <div class="study wrap">
+    <section>
+      <h2>The problem</h2>
+      <div>
+<p>The same photo ends up on a phone many times: the original, a WhatsApp copy, a resized one, an edit. Cleaning up by hand is slow, and deleting the wrong copy loses the good one. Many people also don’t want family photos on someone else’s server.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Finding duplicates</h2>
+      <div>
+<ul class="points"><li><strong>Exact copies</strong> are found by checksum, for photos and videos.</li><li><strong>Near copies</strong> are found by comparing what the picture looks like, across JPEG, HEIC and PNG and at different sizes and quality.</li><li><strong>A reason for every choice.</strong> The app suggests a copy to keep based on resolution, compression, format and saved camera details, and says which one decided it.</li><li><strong>Nothing is deleted outright.</strong> You approve each group, and the rest go to the Recycle Bin on Windows or the 30-day trash on Android.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>New: People and Favourites</h2>
+      <div>
+<p>Version 0.3 of the Android app, December 2026, adds:</p><ul class="points"><li><strong>People.</strong> Photos are grouped by who is in them. You can name someone, join two groups, move a photo or link a person to a contact.</li><li><strong>“Who is this?”</strong> The app shows faces it isn’t sure about one at a time, with suggestions, instead of guessing.</li><li><strong>Tag faces in a photo,</strong> one by one, including group photos.</li><li><strong>Favourites.</strong> Pinned folders and starred photos in one place.</li><li><strong>Forget everything.</strong> One setting removes all faces and names.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Getting faces right</h2>
+      <div>
+<p>The first version scored well on a public test set, then made mistakes on a real library of 3,000 photos. It mixed up relatives and even made a “person” out of a dog.</p>
+<p>There were two causes. Blurred and turned faces matched almost anyone, and look-alike relatives were chained together one photo at a time. Now only clear faces can start a person, and two groups join only when they are alike on average. On the public set, correct pairings rose from 97.4% to 100%, and the share of true matches found stayed at 99.7%.</p>
+<p class="note">Measured on Labeled Faces in the Wild, using people with five or more photos. Real libraries are harder, which is why unsure faces are left for the user to decide.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Built for a phone</h2>
+      <div>
+<ul class="points"><li><strong>Large libraries.</strong> It reads the phone’s own thumbnails and only the start of each file, not every full-size photo. Files are read in full only when their sizes match.</li><li><strong>Runs in the background politely.</strong> It uses half the processor cores at low priority, and a stopped scan carries on from where it was.</li><li><strong>Zoom to the real pixels.</strong> The viewer loads only the part you are looking at, so even very large photos open without filling the memory.</li><li><strong>No hidden internet access.</strong> My first choice of face-recognition library added internet permission and telemetry, so I replaced it. The build now blocks both permissions, whatever a library asks for.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>What’s next</h2>
+      <div>
+<ul class="points"><li>Publish the Android app. It is in testing now.</li><li>Find re-encoded and trimmed copies of videos. Today only exact video copies are found.</li></ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Amol Joshi</p>
+  <p><a href="/#contact">Get in touch</a></p>
+</footer>
+<script src="../../assets/menu.js" defer></script>
+</body>
+</html>

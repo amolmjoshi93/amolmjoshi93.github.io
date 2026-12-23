@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot Platform, v1 to v2 — case study · Amol Joshi</title>
+<meta name="description" content="Case study: Telegram bots that began on Google Sheets, and the Node.js server that now runs the same code for many clients in separate, encrypted workspaces.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://amolmjoshi93.github.io/case-studies/bot-platform/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bot Platform, v1 to v2 — case study">
+<meta property="og:description" content="Case study: Telegram bots that began on Google Sheets, and the Node.js server that now runs the same code for many clients in separate, encrypted workspaces.">
+<meta property="og:url" content="https://amolmjoshi93.github.io/case-studies/bot-platform/">
+<meta property="og:image" content="https://amolmjoshi93.github.io/assets/og.png">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Amol Joshi, home">Amol Joshi</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+  <nav id="site-nav" aria-label="Primary">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#stack">Stack</a>
+    <a href="/blogs/">Blog</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="study-hero wrap">
+    <a class="back" href="/#work">← Selected work</a>
+    <p class="eyebrow" style="margin-top:1.25rem">Case study · Google Apps Script · Node.js · SQLite · Kamal</p>
+    <h1>From one Google Sheet per client to <em>one server for many.</em></h1>
+    <p class="lede">My shop, matrimony and garage bots began as version 1: a Google Sheet with a script behind it. Version 2 is a Node.js server that runs the same bot code for many clients, each in its own encrypted workspace. Both versions are in use, because they suit different clients.</p>
+    <dl class="facts">
+      <div><dt>npm packages in v2</dt><dd>0</dd></div>
+      <div><dt>Server checks</dt><dd>200</dd></div>
+      <div><dt>Profiles load-tested</dt><dd>10,000</dd></div>
+      <div><dt>Bot code changed for v2</dt><dd>None</dd></div>
+    </dl>
+  </div>
+
+  <div class="study wrap">
+    <section>
+      <h2>Two versions</h2>
+      <div>
+<table><thead><tr><th></th><th>v1: Google Sheet</th><th>v2: server</th></tr></thead><tbody><tr><td>Runs on</td><td>Google Apps Script, in the client’s Google account</td><td>Node.js, on a server I run</td></tr><tr><td>Data</td><td>Tabs of a Sheet the client can open and edit</td><td>The same tabs, encrypted in SQLite</td></tr><tr><td>New client</td><td>Copy the Sheet, paste the code, set up the bot</td><td>Fill in one form with the bot’s token</td></tr><tr><td>Updating the bot</td><td>Paste the new code into each Sheet</td><td>Update once; every workspace gets it</td></tr><tr><td>Who looks after it</td><td>The client, or me on a visit</td><td>Me, from one web panel</td></tr><tr><td>Bots</td><td>Shop, matrimony, garage</td><td>Matrimony and new bots from the template</td></tr><tr><td>Fits</td><td>One business that wants its records in a spreadsheet</td><td>Clients who only want to use Telegram</td></tr></tbody></table>
+      </div>
+    </section>
+
+    <section>
+      <h2>v1: Google Sheets</h2>
+      <div>
+<p>The first client needed something far cheaper than a monthly subscription. A Sheet gave him a database, an admin screen and hosting for nothing, and he already knew how to use it.</p><ul class="points"><li><strong>One folder per bot, one shared pattern.</strong> A script creates a new bot from a template that already has languages, roles, reports, usage limits and cost tracking.</li><li><strong>Marathi, Hindi and English</strong> for each person, with manuals in all three.</li><li><strong>Tests without Google.</strong> The code runs in Node against stand-ins for Sheets, Telegram and Sarvam AI.</li></ul><p>The limits showed as clients were added. Every client meant a manual setup, every fix had to be pasted into every Sheet, and anyone who could edit a Sheet could also see the bot’s keys.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>v2: one server</h2>
+      <div>
+<p>Rewriting the bots would have left me with two versions of every rule. Instead, the server provides the parts of Google Apps Script that the bots use, such as Sheets, properties, locks, timers and web calls. The same code file runs in both places, unchanged.</p><ul class="points"><li><strong>Workspaces.</strong> Each client has a separate bot, data, settings and keys. Data is encrypted with AES-256-GCM for that workspace, so a row copied into another one can’t be opened.</li><li><strong>No lost messages.</strong> A message is saved before Telegram is told it arrived. If the server restarts, waiting messages are handled in order.</li><li><strong>One slow client doesn’t block the panel.</strong> Bots run on worker threads, and the web pages have a reader of their own.</li><li><strong>It repairs its own connection.</strong> Every five minutes the server checks that Telegram is still sending each bot’s messages to it, and alerts me if something else has taken over.</li><li><strong>Encrypted daily backups</strong>, and alerts that never include message text.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>The panel</h2>
+      <div>
+<ul class="points"><li>An overview of what needs attention: pairs to review, contacts to send, people waiting to join.</li><li>Search, filters, sorting and CSV download on every list, laid out for a phone as well.</li><li>Settings, admins and biodata imports without touching a Sheet.</li><li>Usage, AI cost and payment records for each client.</li><li>A read-only API key for each workspace, for the client’s own website or CRM.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Does it scale</h2>
+      <div>
+<p>I load-tested one matrimony workspace with 10,000 invented profiles.</p><table><thead><tr><th>Step</th><th>Time at 10,000 profiles</th></tr></thead><tbody><tr><td>Matching a new profile against all the others</td><td>about 0.2 seconds</td></tr><tr><td>An ordinary message</td><td>about 0.8 seconds</td></tr><tr><td>A message that changes matches</td><td>about 2.5 to 3.5 seconds</td></tr></tbody></table><p class="note">Measured on a small two-core machine with test data. Beyond about 10,000 profiles in one workspace, the largest tables should move from whole-tab storage to database rows.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>What’s not there yet</h2>
+      <div>
+<ul class="points"><li>The shop and garage bots still run on v1 only. They use Sheet formulas and a yearly archive that the server doesn’t provide yet.</li><li>Only I can log in to the panel. Clients work through Telegram.</li><li>Telegram only. WhatsApp would need Meta’s paid business platform and a different design.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>The bots</h2>
+      <div>
+<ul class="points"><li><a href="../shop-order-bot/">Shop Order Bot</a>: phone orders, credit and farm labour.</li><li><a href="../matrimony-bot/">Matrimony Match Bot</a>: private matchmaking for community groups.</li><li>Garage Service Diary Bot: job cards and dues, which also grew into <a href="../vehicle-service-tracker/">Garage mode in an Android app</a>.</li></ul><p>Pricing is shared on request. <a href="/#contact">Get in touch</a> with a line about your business.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Amol Joshi</p>
+  <p><a href="/#contact">Get in touch</a></p>
+</footer>
+<script src="../../assets/menu.js" defer></script>
+</body>
+</html>
