@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Positive News Daily — case study · Amol Joshi</title>
+<meta name="description" content="Case study: a news app that collects stories in many languages, uses AI to pick the uplifting ones and sums each up in at most five points.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://amolmjoshi93.github.io/case-studies/positive-news-daily/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Positive News Daily — case study">
+<meta property="og:description" content="Case study: a news app that collects stories in many languages, uses AI to pick the uplifting ones and sums each up in at most five points.">
+<meta property="og:url" content="https://amolmjoshi93.github.io/case-studies/positive-news-daily/">
+<meta property="og:image" content="https://amolmjoshi93.github.io/assets/og.png">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Amol Joshi, home">Amol Joshi</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+  <nav id="site-nav" aria-label="Primary">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#stack">Stack</a>
+    <a href="/blogs/">Blog</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="study-hero wrap">
+    <a class="back" href="/#work">← Selected work</a>
+    <p class="eyebrow" style="margin-top:1.25rem">Case study · Rails 8.1 · Kotlin · LLMs · Live</p>
+    <h1>A news feed that <em>starts the day well.</em></h1>
+    <p class="lede">Positive News Daily collects stories from news sites in India and around the world, picks the ones that are truly uplifting and offers the key points of each. It runs on the web and as a native Android app.</p>
+    <dl class="facts">
+      <div><dt>News languages supported</dt><dd>16</dd></div>
+      <div><dt>Topics</dt><dd>15</dd></div>
+      <div><dt>Automated tests</dt><dd>520+</dd></div>
+      <div><dt>Points in a summary, at most</dt><dd>5</dd></div>
+    </dl>
+  </div>
+
+  <div class="study wrap">
+    <section>
+      <h2>The problem</h2>
+      <div>
+<p>Most news feeds reward alarming stories. A keyword filter doesn’t fix that: “hospital” can mean a tragedy or a cure, and a cheerful headline can be an advertisement. Someone has to read for meaning, in every language.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>How a story gets in</h2>
+      <div>
+<ol><li><strong>Collect.</strong> A job runs every ten minutes and fetches each source that is due.</li><li><strong>Skip the obvious.</strong> A multilingual headline check drops clear bad news without a paid AI call. Headlines about rescues and recoveries are let through.</li><li><strong>Judge.</strong> An LLM reads the title and excerpt, scores how the story will make a reader feel and picks one of 15 topics. When in doubt, it leaves the story out.</li><li><strong>Sum up.</strong> A second pass writes three to five short points in the language of the headline, using only facts in the article.</li></ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>When the AI is down</h2>
+      <div>
+<p>DeepSeek is tried first, then Claude, then a small model that runs on the server. The feed keeps moving through an outage, and stories judged offline can be checked again later.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Keeping AI costs down</h2>
+      <div>
+<ul class="points"><li><strong>Only what is read.</strong> A source is paused when no active reader wants its language, and starts again when one does.</li><li><strong>Every call is counted.</strong> Token use and estimated cost are recorded per day and per task.</li><li><strong>No wasted thinking.</strong> The classifier returns one short, fixed answer instead of an essay.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>For readers</h2>
+      <div>
+<ul class="points"><li><strong>Reading is free,</strong> with no daily limit. AI summaries have a small free daily allowance.</li><li><strong>Publishers keep the credit.</strong> The app shows a short excerpt or a labelled summary and always links to the original.</li><li><strong>Neutral and tougher stories</strong> are one tap away for anyone who wants the full picture.</li><li><strong>Make it yours.</strong> Interests, languages, hidden sources, bookmarks, a daily reminder and a weekly digest.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>The Android app</h2>
+      <div>
+<p>It is written in Kotlin with Jetpack Compose over a JSON API on the same backend as the website. Tests read samples captured from the real API, so a change on the server that would break the app shows up before release.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <div>
+<p><a href="https://positivenewsdaily.xyz" rel="noopener">positivenewsdaily.xyz</a></p><p><a href="https://play.google.com/store/apps/details?id=com.apnaprogrammer.ainewsaggregator" rel="noopener">Google Play</a></p><p><a href="https://www.indusappstore.com/apps/news/positive-news-daily/com.apnaprogrammer.ainewsaggregator/?page=details&amp;id=com.apnaprogrammer.ainewsaggregator" rel="noopener">Indus Appstore</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Amol Joshi</p>
+  <p><a href="/#contact">Get in touch</a></p>
+</footer>
+<script src="../../assets/menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartInventory — case study · Amol Joshi</title>
+<meta name="description" content="Case study: an offline stock and billing app for a small shop, with barcode scanning, GST invoices and stock that corrects itself when a bill changes.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://amolmjoshi93.github.io/case-studies/smart-inventory/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SmartInventory — case study">
+<meta property="og:description" content="Case study: an offline stock and billing app for a small shop, with barcode scanning, GST invoices and stock that corrects itself when a bill changes.">
+<meta property="og:url" content="https://amolmjoshi93.github.io/case-studies/smart-inventory/">
+<meta property="og:image" content="https://amolmjoshi93.github.io/assets/og.png">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Amol Joshi, home">Amol Joshi</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+  <nav id="site-nav" aria-label="Primary">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#stack">Stack</a>
+    <a href="/blogs/">Blog</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="study-hero wrap">
+    <a class="back" href="/#work">← Selected work</a>
+    <p class="eyebrow" style="margin-top:1.25rem">Case study · React Native · Expo · TypeScript · Offline</p>
+    <h1>A shop’s stock and bills, <em>on one phone.</em></h1>
+    <p class="lede">SmartInventory looks after products, stock, invoices and customers for a small shop. It needs no internet, no account and no computer.</p>
+    <dl class="facts">
+      <div><dt>Barcode scanner to buy</dt><dd>None</dd></div>
+      <div><dt>Works without internet</dt><dd>Yes</dd></div>
+      <div><dt>Accounts needed</dt><dd>0</dd></div>
+      <div><dt>Version</dt><dd>1.0</dd></div>
+    </dl>
+  </div>
+
+  <div class="study wrap">
+    <section>
+      <h2>The problem</h2>
+      <div>
+<p>A small shop often keeps stock in a notebook and bills on a pad, so the two never agree. Shop software usually wants a computer, a monthly fee and a connection. The owner already has a phone with a camera.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Stock</h2>
+      <div>
+<ul class="points"><li><strong>Scan to find or add.</strong> Each barcode belongs to one product, so a scan never has two answers.</li><li><strong>Receive a delivery.</strong> Keep the camera open, scan every unit, then check the list and save it in one go.</li><li><strong>Print labels</strong> for goods that come without a barcode.</li><li><strong>Early warnings</strong> for low stock and for products expiring within 30 days.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Bills</h2>
+      <div>
+<ul class="points"><li><strong>GST or not.</strong> Set a rate per product and the invoice shows CGST and SGST. Products at 0% stay simple.</li><li><strong>Share</strong> as a PDF with the shop’s details, or as a short WhatsApp message.</li><li><strong>Mistakes can be fixed.</strong> Edit a bill and stock moves by the difference, up or down. Delete it and the items go back on the shelf.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Knowing the business</h2>
+      <div>
+<p>Profit and loss by day, week or month, a sales chart, best sellers and each customer’s history. Tax collected is never counted as profit.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Design decisions</h2>
+      <div>
+<ul class="points"><li><strong>Zero is a real number.</strong> Out-of-stock items, free samples and alerts switched off are all normal in a shop.</li><li><strong>Ask, don’t block.</strong> Selling below cost is allowed after a confirmation, because clearance sales happen.</li><li><strong>Backups are one file</strong> the owner can keep anywhere, and it is checked before it replaces anything.</li><li><strong>Optional lock</strong> with a PIN or fingerprint. The PIN is never stored as typed.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Limits today</h2>
+      <div>
+<p>It is for one phone. Sharing between staff would need a server. GST covers sales within the state, not IGST.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ask about it</h2>
+      <div>
+<p>If you run a small shop and would like to see it, write to me.</p><p><a href="mailto:amolmjoshi93@gmail.com?subject=SmartInventory">amolmjoshi93@gmail.com</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Amol Joshi</p>
+  <p><a href="/#contact">Get in touch</a></p>
+</footer>
+<script src="../../assets/menu.js" defer></script>
+</body>
+</html>

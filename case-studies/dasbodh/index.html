@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasbodh — case study · Amol Joshi</title>
+<meta name="description" content="Case study: an offline reader for the works of Samarth Ramdas Swami, with carefully checked text and AI answers that always cite the verses.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://amolmjoshi93.github.io/case-studies/dasbodh/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dasbodh — case study">
+<meta property="og:description" content="Case study: an offline reader for the works of Samarth Ramdas Swami, with carefully checked text and AI answers that always cite the verses.">
+<meta property="og:url" content="https://amolmjoshi93.github.io/case-studies/dasbodh/">
+<meta property="og:image" content="https://amolmjoshi93.github.io/assets/og.png">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Amol Joshi, home">Amol Joshi</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+  <nav id="site-nav" aria-label="Primary">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#stack">Stack</a>
+    <a href="/blogs/">Blog</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="study-hero wrap">
+    <a class="back" href="/#work">← Selected work</a>
+    <p class="eyebrow" style="margin-top:1.25rem">Case study · React Native · RAG · Cloudflare Workers · On Google Play</p>
+    <h1>Old verses, <em>answers you can check.</em></h1>
+    <p class="lede">Dasbodh is a reader for three works of Samarth Ramdas Swami: <span lang="mr" class="deva">दासबोध</span>, <span lang="mr" class="deva">मनाचे श्लोक</span> and <span lang="mr" class="deva">आत्माराम</span>. Reading works fully offline. An optional Ask AI tab answers questions from the texts and shows the verses it used.</p>
+    <dl class="facts">
+      <div><dt>Ovis in the Dasbodh</dt><dd>7,751</dd></div>
+      <div><dt>Works</dt><dd>3</dd></div>
+      <div><dt>App languages</dt><dd>3</dd></div>
+      <div><dt>Accounts, ads, trackers</dt><dd>0</dd></div>
+    </dl>
+  </div>
+
+  <div class="study wrap">
+    <section>
+      <h2>Getting the text right</h2>
+      <div>
+<p>The text available online had scanning slips and verses run together. I compared all three works word by word with several sources, including a printed edition of the Dasbodh. A reading was changed only when at least two sources agreed against it.</p><ul class="points"><li><strong>326 lines</strong> of the Dasbodh corrected, each one listed.</li><li><strong>Spelling styles left alone.</strong> Older and newer editions spell differently, and that isn’t an error.</li><li><strong>The count is a check.</strong> The verses add up to exactly 7,751, the accepted number.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Reading</h2>
+      <div>
+<ul class="points"><li>A short Marathi meaning for every verse on a long press, written with AI ahead of time, labelled as such and stored in the app.</li><li>Search that copes with different ways of writing the same Devanagari word.</li><li>Bookmarks, continue reading, an ovi of the day and adjustable text size.</li><li>Listen, which reads aloud with the phone’s own Marathi voice.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ask AI</h2>
+      <div>
+<ol><li>The question is matched by meaning against every verse and its explanation.</li><li>The closest verses go to a language model, which must answer from those alone.</li><li>The answer names its verses, and the app shows them from its own stored text.</li></ol><p>That last step matters most. The model never supplies the verse, so it <strong>can’t invent a quotation</strong>. Follow-up questions build on the verses already cited.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Staying on topic</h2>
+      <div>
+<p>A public question box attracts requests for code, recipes and homework. The cheapest checks run first: code is refused by pattern, and a question that matches no verse well enough is refused before any paid call. Readers can report an answer.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Running it on a small budget</h2>
+      <div>
+<p>The service runs on Cloudflare’s free plan. Verses are indexed in pairs to fit the free allowance. Each install gets a few free questions, a refused or failed question gives the credit back, and more can be bought through Google Play.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Privacy</h2>
+      <div>
+<p>There is no sign-in. Only a question you choose to ask leaves the phone, with a random ID to count credits. Questions and answers aren’t kept, unless you report one.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <div>
+<p><a href="https://play.google.com/store/apps/details?id=com.apnaprogrammer.dasbodh" rel="noopener">Google Play</a></p><p><a href="https://www.indusappstore.com/apps/devotional/dasbodh/com.apnaprogrammer.dasbodh/?page=details&amp;id=com.apnaprogrammer.dasbodh" rel="noopener">Indus Appstore</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Amol Joshi</p>
+  <p><a href="/#contact">Get in touch</a></p>
+</footer>
+<script src="../../assets/menu.js" defer></script>
+</body>
+</html>

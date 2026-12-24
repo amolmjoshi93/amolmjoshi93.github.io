@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart School — case study · Amol Joshi</title>
+<meta name="description" content="Case study: a multi-tenant school management platform with a web app and an Android app, where teachers can take attendance with no signal.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://amolmjoshi93.github.io/case-studies/smart-school/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Smart School — case study">
+<meta property="og:description" content="Case study: a multi-tenant school management platform with a web app and an Android app, where teachers can take attendance with no signal.">
+<meta property="og:url" content="https://amolmjoshi93.github.io/case-studies/smart-school/">
+<meta property="og:image" content="https://amolmjoshi93.github.io/assets/og.png">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Amol Joshi, home">Amol Joshi</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+  <nav id="site-nav" aria-label="Primary">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#stack">Stack</a>
+    <a href="/blogs/">Blog</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="study-hero wrap">
+    <a class="back" href="/#work">← Selected work</a>
+    <p class="eyebrow" style="margin-top:1.25rem">Case study · Rails 8.1 · Vue 3 · PostgreSQL · Android · Live</p>
+    <h1>One platform, <em>many schools.</em></h1>
+    <p class="lede">Smart School runs the daily work of a school: attendance, homework, timetables, exams, fees and messages to parents. One deployment serves many schools, and each sees only its own data, colors and address.</p>
+    <dl class="facts">
+      <div><dt>Roles in a school</dt><dd>5</dd></div>
+      <div><dt>Spec files</dt><dd>1,340+</dd></div>
+      <div><dt>Commits</dt><dd>1,580+</dd></div>
+      <div><dt>Interfaces, one backend</dt><dd>2</dd></div>
+    </dl>
+  </div>
+
+  <div class="study wrap">
+    <section>
+      <h2>Who uses it</h2>
+      <div>
+<ul class="points"><li><strong>Teachers</strong> open a Today list: the register to take, marks to enter, homework to grade.</li><li><strong>Parents</strong> see attendance, homework, fees and report cards, and switch between children in one tap.</li><li><strong>Students</strong> see their week, their homework and their results.</li><li><strong>School admins</strong> manage people, classes, fees, timetables, exams and notices.</li><li><strong>Private tutors</strong> get a lighter version for batches, homework and fee plans.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Keeping schools apart</h2>
+      <div>
+<p>Each school has its own subdomain, theme colors, roles and billing. One person can belong to several schools and switch without signing in again.</p><ul class="points"><li><strong>Every record belongs to a school,</strong> and queries are limited to the one you are in.</li><li><strong>Every action is checked.</strong> Each screen, API call and dashboard widget asks for a named permission, so hiding a button is never the only protection.</li><li><strong>Themes need no extra stylesheets.</strong> A school picks its colors, and readable text colors are worked out from them.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>A register that works offline</h2>
+      <div>
+<p>A classroom often has no signal, and a teacher can’t wait for one. Everyone starts as present, the teacher taps the few who are away, and saves.</p><ul class="points"><li><strong>Saved on the phone first.</strong> Without a signal the register waits on the phone and is sent when the network returns.</li><li><strong>Sent once.</strong> Each saved change carries its own key, so a retry after a dropped connection can’t record it twice.</li><li><strong>Seen screens open again.</strong> Timetables, homework and notices stay on the phone. Payments always need a connection.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Two interfaces, one backend</h2>
+      <div>
+<p>The first interface is server-rendered with Hotwire. The newer one is a Vue 3 app over a JSON API. Both use the same models, rules and permissions, and an account chooses which one it sees. That let me rebuild the interface without a risky one-day switch.</p><p>The Android app is a small native shell around the web app, with native home-screen widgets. A change on the web reaches phones without a store update, unless the native part changed.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Fees and AI</h2>
+      <div>
+<ul class="points"><li><strong>Fees.</strong> Structures, waivers, receipts and overdue lists, with online payment through Razorpay where the school has connected it.</li><li><strong>AI drafts, teachers decide.</strong> Lesson plans, homework grading and class insights pass automated checks and a teacher’s review before students see them.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <div>
+<p><a href="https://managemysmartschool.co.in" rel="noopener">managemysmartschool.co.in</a></p><p><a href="/blogs/projects/smart-school/">Engineering notes: how it evolved</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Amol Joshi</p>
+  <p><a href="/#contact">Get in touch</a></p>
+</footer>
+<script src="../../assets/menu.js" defer></script>
+</body>
+</html>
