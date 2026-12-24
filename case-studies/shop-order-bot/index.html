@@ -66,10 +66,10 @@
       <h2>What I built</h2>
       <div>
         <p>An associate sends the bot what the customer said, typed, dictated with the phone’s Marathi keyboard, or as a voice note:</p>
-        <p class="quote" lang="mr">देसाई कोथरूड तीन डझन हापूस मोठा 1000 फोनपे दिले 1700 उधार</p>
+        <p class="quote" lang="mr">देसाई कोथरूड तीन डझन हापूस मोठा 1000 यूपीआय दिले 1700 उधार</p>
         <ol>
           <li>Speech-to-text (Sarvam) turns a voice note into text.</li>
-          <li>An LLM (Sarvam 105B, JSON output) extracts the customer, area, items, quantities, payment mode and the paid and owed amounts. Rules then check its numbers, for example “1000 फोनपे दिले” is the paid part and “1700 उधार” is the credit.</li>
+          <li>An LLM (Sarvam 105B, JSON output) extracts the customer, area, items, quantities, payment mode and the paid and owed amounts. Rules then check its numbers, for example “1000 यूपीआय दिले” is the paid part and “1700 उधार” is the credit.</li>
           <li>Items are priced from the <strong>Products</strong> tab. If the spoken total doesn’t match the price list, the order is flagged.</li>
           <li>The customer is matched to the <strong>Customers</strong> tab. When a name could be two people, the bot asks with buttons.</li>
           <li>The order is saved, confirmed back to the associate, and posted to the packing group with ✅ packed and 🚚 dispatched buttons.</li>
