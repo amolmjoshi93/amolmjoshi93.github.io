@@ -195,3 +195,12 @@ h4 a:hover { text-decoration: underline; }
 .card .card-link { margin-top: .6rem; font-weight: 500; }
 .study table + p, .study .points + p { margin-top: .2rem; }
 @media (max-width: 36rem) { .study table { font-size: .86rem; } .study td, .study th { padding-right: .5rem; } }
+
+/* Phone screenshots on a case-study page */
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; padding-bottom: 2.5rem; }
+.shots figure { margin: 0; }
+.shots img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 12px; }
+.shots figcaption, .shots .note { color: var(--soft); font-size: .88rem; line-height: 1.45; }
+.shots figcaption { margin-top: .6rem; }
+.shots .note { grid-column: 1 / -1; }
+@media (max-width: 52rem) { .shots { grid-template-columns: repeat(2, 1fr); } }

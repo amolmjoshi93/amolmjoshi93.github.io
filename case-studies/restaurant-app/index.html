@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant App — case study · Amol Joshi</title>
+<meta name="description" content="Case study: restaurant software with a table QR menu, kitchen screen, billing, UPI QR and reports, running offline on the restaurant’s Wi-Fi or online for many restaurants.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://amolmjoshi93.github.io/case-studies/restaurant-app/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Restaurant App — case study">
+<meta property="og:description" content="Case study: restaurant software with a table QR menu, kitchen screen, billing, UPI QR and reports, running offline on the restaurant’s Wi-Fi or online for many restaurants.">
+<meta property="og:url" content="https://amolmjoshi93.github.io/case-studies/restaurant-app/">
+<meta property="og:image" content="https://amolmjoshi93.github.io/assets/og.png">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Amol Joshi, home">Amol Joshi</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+  <nav id="site-nav" aria-label="Primary">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#stack">Stack</a>
+    <a href="/blogs/">Blog</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="study-hero wrap">
+    <a class="back" href="/#work">← Selected work</a>
+    <p class="eyebrow" style="margin-top:1.25rem">Case study · Node.js · SQLite · Offline and online · In testing</p>
+    <h1>From the table QR to <em>the paid bill.</em></h1>
+    <p class="lede">Restaurant App takes an order from the guest or the waiter to the kitchen, back to the table and on to a paid bill. It runs with no internet on the restaurant’s own Wi-Fi, or online for many restaurants on one server.</p>
+    <dl class="facts">
+      <div><dt>Staff roles, one app</dt><dd>4</dd></div>
+      <div><dt>Automated tests</dt><dd>54</dd></div>
+      <div><dt>Ready-made themes</dt><dd>6</dd></div>
+      <div><dt>npm packages to install</dt><dd>0</dd></div>
+    </dl>
+  </div>
+
+  <div class="shots wrap">
+    <figure><img src="../../assets/shots/restaurant-menu.webp" width="585" height="1200" alt="Guest’s phone: menu for table T5 with veg, egg, vegan and Jain filters and a View order button"><figcaption>The guest’s menu, opened from the table QR</figcaption></figure>
+    <figure><img src="../../assets/shots/restaurant-kitchen.webp" width="585" height="1200" alt="Cook’s screen: order slips for tables T1 and T3 in English and Marathi, one marked Make it Jain"><figcaption>The cook’s screen</figcaption></figure>
+    <figure><img src="../../assets/shots/restaurant-tables.webp" width="585" height="1200" alt="Waiter’s screen: a bar says food is ready for T1, above the list of tables"><figcaption>The waiter is told when food is ready</figcaption></figure>
+    <figure><img src="../../assets/shots/restaurant-payment.webp" width="585" height="1200" alt="Payment screen: ₹116 for table T1 with a UPI QR code and buttons for UPI, cash and card"><figcaption>Payment by UPI QR, cash or card</figcaption></figure>
+    <p class="note">Screens from the app with sample data. Hotel Namuna is a made-up restaurant.</p>
+  </div>
+
+  <div class="study wrap">
+    <section>
+      <h2>One order, start to finish</h2>
+      <div>
+<ol><li><strong>Order.</strong> The guest scans the table’s QR, or the waiter takes the order on a phone. Takeaway orders go in the same way, and staff can enter Swiggy and Zomato orders by hand.</li><li><strong>Cook.</strong> The kitchen screen shows the slip in English and Marathi. The cook taps Start cooking, then Food ready.</li><li><strong>Serve.</strong> The waiter’s phone shows a bar that stays until someone marks the food as served.</li><li><strong>Pay.</strong> The bill shows a UPI QR with the exact amount, or the waiter takes cash or card. The table is free at once.</li><li><strong>Confirm.</strong> The owner or counter checks the money arrived and closes the bill.</li></ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>For guests</h2>
+      <div>
+<ul class="points"><li><strong>Nothing to install.</strong> The menu opens in the phone’s browser, in English or Marathi.</li><li><strong>Two minutes to change their mind.</strong> A QR order waits before it goes to the kitchen, and more items can be added at any time.</li><li><strong>Clear food marks.</strong> Veg and non-veg marks differ in shape as well as color, with filters for veg, egg, vegan and Jain food. A dish can be offered in a Jain version, and the kitchen slip then says so.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>For the owner</h2>
+      <div>
+<ul class="points"><li><strong>Menu, prices, tables and staff</strong> are changed from a phone. Staff join with a link or a PIN.</li><li><strong>Daily reports</strong> count only confirmed payments.</li><li><strong>Bills</strong> carry GST and the FSSAI number. The invoice is a PDF. Online, WhatsApp opens with a private link that works for 24 hours, and a person presses send.</li><li><strong>Its own look.</strong> Six ready-made themes, or a choice of color, background, menu layout and font.</li><li><strong>Table QR stickers</strong> are printed from Settings, or saved as pictures for a print shop.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Offline or online</h2>
+      <div>
+<table><thead><tr><th></th><th>Offline</th><th>Online</th></tr></thead><tbody><tr><td>Runs on</td><td>A computer in the restaurant</td><td>A shared server</td></tr><tr><td>Internet</td><td>Not needed</td><td>Needed</td></tr><tr><td>Guests connect through</td><td>The restaurant’s Wi-Fi</td><td>Any connection</td></tr><tr><td>Kitchen printer</td><td>Directly over the network</td><td>Through a small helper program in the restaurant</td></tr></tbody></table><p>Both run from the same code, so a fix reaches every restaurant. Online, each restaurant has its own database file.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Design decisions</h2>
+      <div>
+<ul class="points"><li><strong>The cook decides when food is ready.</strong> A waiter’s login can’t mark it, and the server refuses it too.</li><li><strong>Taking money and confirming it are two steps.</strong> A UPI QR can’t tell the app that the money arrived, so the app says so and a person checks.</li><li><strong>Staff accept online QR orders first,</strong> because anyone with a photo of the QR could send one. The owner can change this.</li><li><strong>Guests’ details stay private.</strong> Names and numbers are optional, and never appear on the table’s menu page.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Where it stands</h2>
+      <div>
+<p>The app is in testing. Its automated tests pass and the screens have been checked in a desktop browser at phone size. Trying it on a range of real phones and kitchen printers comes next.</p><p>It doesn’t yet receive Swiggy or Zomato orders automatically, confirm UPI payments by itself, or handle stock and payroll.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Run a restaurant?</h2>
+      <div>
+<p>If you would like to see it or try it, write to me with the number of tables you have and how you take orders today.</p><p><a href="mailto:amolmjoshi93@gmail.com?subject=Restaurant%20App">amolmjoshi93@gmail.com</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Amol Joshi</p>
+  <p><a href="/#contact">Get in touch</a></p>
+</footer>
+<script src="../../assets/menu.js" defer></script>
+</body>
+</html>
