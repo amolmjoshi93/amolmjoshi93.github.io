@@ -1,5 +1,5 @@
 // Phone menu: the hamburger opens and closes the primary nav. Shared with the blog
-// (amolmjoshi93.github.io/blogs loads this same file).
+// (amolmjoshi.dev/blogs loads this same file).
 (function () {
   var btn = document.querySelector(".menu-btn");
   var nav = document.getElementById("site-nav");
