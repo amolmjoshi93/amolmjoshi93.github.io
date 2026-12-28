@@ -41,19 +41,20 @@
     <h1>A service diary that grew into a <em>garage’s books.</em></h1>
     <p class="lede">It began as an offline app for looking after your own vehicles. Garage mode turns the same app into the books of a small garage: job cards, bills, credit, dues and staff pay, in Marathi, Hindi or English.</p>
     <dl class="facts">
-      <div><dt>Version</dt><dd>0.8</dd></div>
-      <div><dt>Self-test checks</dt><dd>600+</dd></div>
+      <div><dt>Version</dt><dd>0.10</dd></div>
+      <div><dt>Self-test checks</dt><dd>700+</dd></div>
       <div><dt>Vehicles tested on one phone</dt><dd>2,000</dd></div>
       <div><dt>Jobs tested on one phone</dt><dd>13,000</dd></div>
     </dl>
   </div>
 
-  <div class="shots wrap">
+  <div class="shots shots-5 wrap">
     <figure><img src="../../assets/shots/vehicle-jobs-today.webp" width="585" height="1170" alt="Garage jobs list with vehicles ready and being worked on"><figcaption>Garage mode: today’s jobs</figcaption></figure>
     <figure><img src="../../assets/shots/vehicle-job-card.webp" width="585" height="1170" alt="Job card with parts, service and labour"><figcaption>A job card</figcaption></figure>
     <figure><img src="../../assets/shots/vehicle-bill.webp" width="585" height="1170" alt="Bill with amount to collect and payment choices"><figcaption>The bill and how it was paid</figcaption></figure>
+    <figure><img src="../../assets/shots/vehicle-attendance.webp" width="585" height="1170" alt="Attendance page with present, half day and absent for each person, and a daily reminder time"><figcaption>Staff attendance, behind the owner’s PIN</figcaption></figure>
     <figure><img src="../../assets/shots/vehicle-own-vehicle.webp" width="585" height="1170" alt="A family car with overdue maintenance and documents to renew"><figcaption>For your own vehicle: what is due</figcaption></figure>
-    <p class="note">Real app screens with sample names and amounts, captured in a browser at phone size.</p>
+    <p class="note">Real app screens with sample names and amounts, captured in a browser or an Android emulator.</p>
   </div>
 
   <div class="study wrap">
@@ -68,35 +69,42 @@
     <section>
       <h2>Garage mode</h2>
       <div>
-<ul class="points"><li><strong>Find the vehicle</strong> by the last four or six digits of its number, and see past visits and what is due now. That comes from the garage’s own part-life table and the bike’s history. Nothing is guessed.</li><li><strong>Job card to bill.</strong> Parts, labour, discount and pending work become a bill, either a GST invoice or a plain one, as a PDF.</li><li><strong>Getting paid.</strong> The bill comes with a UPI QR for the amount. Part payment and <span lang="mr" class="deva">उधार</span> are tracked, with reminders sent from the owner’s own WhatsApp.</li><li><strong>Dues.</strong> Parts bought on a vendor’s credit or with a mechanic’s own money are listed until they are paid.</li><li><strong>Staff pay.</strong> Fixed pay, daily pay and commission on labour, less advances.</li><li><strong>Reports.</strong> Bills, cash and UPI received, expenses and approximate profit for a day, a month or any dates.</li></ul>
+<ul class="points"><li><strong>Find the vehicle</strong> by the last four or six digits of its number, and see past visits and what is due now. That comes from the garage’s own part-life table and the bike’s history. Nothing is guessed.</li><li><strong>Service chart by brand and model.</strong> Pick the brand and model once, and the job shows what that vehicle needs at its km. One tap adds the part to the job.</li><li><strong>Job card to bill.</strong> Parts, labour, discount and pending work become a bill, either a GST invoice or a plain one, as a PDF.</li><li><strong>Getting paid.</strong> The bill comes with a UPI QR for the amount. Part payment and <span lang="mr" class="deva">उधार</span> are tracked, with reminders sent from the owner’s own WhatsApp.</li><li><strong>Dues.</strong> Parts bought on a vendor’s credit or with a mechanic’s own money are listed until they are paid.</li><li><strong>Staff pay.</strong> Fixed pay, daily pay and commission on labour, less advances.</li><li><strong>Attendance.</strong> Present, half day or absent, one tap each, with a daily reminder until everyone is marked. It can be changed for today and the last seven days only, and it fills in the days for staff pay.</li><li><strong>One phone, two kinds of user.</strong> The owner locks the Money tab with a PIN and hands the phone over. Staff keep writing jobs without seeing the money pages.</li><li><strong>Reports.</strong> Bills, cash and UPI received, expenses and approximate profit for a day, a month or any dates.</li></ul>
       </div>
     </section>
 
     <section>
       <h2>Changes in December 2026</h2>
       <div>
-<table><thead><tr><th>Version</th><th>What changed</th></tr></thead><tbody><tr><td>0.5</td><td>Garage mode, staff pay, GST and PDF bills, search by last digits, safer backup merging</td></tr><tr><td>0.6</td><td>Staff phones can share one garage, and bills show a UPI QR</td></tr><tr><td>0.7</td><td>Garage mode redesigned: plain words, four tabs and one clear next step on each job</td></tr><tr><td>0.8</td><td>A free plan, and a Pro plan with the first 30 days free. Garages that already used the app keep what they had.</td></tr></tbody></table>
+<table><thead><tr><th>Version</th><th>What changed</th></tr></thead><tbody><tr><td>0.5</td><td>Garage mode, staff pay, GST and PDF bills, search by last digits, safer backup merging</td></tr><tr><td>0.6</td><td>Staff phones can share one garage, and bills show a UPI QR</td></tr><tr><td>0.7</td><td>Garage mode redesigned: plain words, four tabs and one clear next step on each job</td></tr><tr><td>0.8</td><td>A free plan, and a Pro plan with the first 30 days free. Garages that already used the app keep what they had.</td></tr><tr><td>0.9</td><td>Service charts by brand and model on every job, one payment per phone in place of the free plan, and a user manual as a PDF for each version</td></tr><tr><td>0.10</td><td>Staff attendance with a daily reminder, linked to staff pay, and a button to lock Money at once</td></tr></tbody></table>
       </div>
     </section>
 
     <section>
       <h2>Sharing without losing offline</h2>
       <div>
-<p>A garage’s internet drops, so no screen can wait for a server. Every phone keeps the whole garage in its own database and syncs when it can. This part is built and in testing, and isn’t switched on in the store version yet.</p><ul class="points"><li><strong>Joining is one tap.</strong> The owner sends a WhatsApp link that works once, for 24 hours. The mechanic needs no account or password.</li><li><strong>Only changed fields are sent,</strong> so two people can work on one job without overwriting each other.</li><li><strong>Numbers never clash.</strong> Each staff phone has its own letter in job and invoice numbers, so two offline phones can’t issue the same one.</li><li><strong>The server decides what staff can see.</strong> Hiding a button in the app isn’t enough.</li><li><strong>Totals are worked out on each phone</strong> from the lines and payments, never copied across.</li></ul>
+<p>A garage’s internet drops, so no screen can wait for a server. Every phone keeps the whole garage in its own database and syncs when it can. This part is built and tested on real phones, and isn’t in the store version yet.</p><ul class="points"><li><strong>Joining is one tap.</strong> The owner sends a WhatsApp link that works once, for 24 hours. The mechanic needs no account or password.</li><li><strong>Only changed fields are sent,</strong> so two people can work on one job without overwriting each other.</li><li><strong>Numbers never clash.</strong> Each staff phone has its own letter in job and invoice numbers, so two offline phones can’t issue the same one.</li><li><strong>The server decides what staff can see.</strong> Hiding a button in the app isn’t enough.</li><li><strong>Totals are worked out on each phone</strong> from the lines and payments, never copied across.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Paid once, checked without getting in the way</h2>
+      <div>
+<p>A garage pays once and may never go online again, but a copied app file shouldn’t mean a free copy of the app.</p><ul class="points"><li><strong>30 days free, then one payment for one phone.</strong> Phones for staff are a separate yearly plan.</li><li><strong>The trial belongs to the phone.</strong> Clearing the app’s data or reinstalling it doesn’t start a new one.</li><li><strong>A paid phone works without internet.</strong> It needs the internet to activate, not to write a job.</li><li><strong>One payment server, more than one app.</strong> Each app has its own prices and records on it, so the next app can reuse it.</li></ul>
       </div>
     </section>
 
     <section>
       <h2>Design decisions</h2>
       <div>
-<ul class="points"><li><strong>Never hold records hostage.</strong> Without a paid plan, jobs, bills, customers, credit and backups all stay free, and nothing already written is locked.</li><li><strong>Same rules as the bot.</strong> Garage mode follows the rules first tested in my Garage Service Diary Bot.</li><li><strong>Backups the owner controls.</strong> One ZIP holds the records, photos and PDFs, and restores on a new phone.</li></ul>
+<ul class="points"><li><strong>Never hold records hostage.</strong> When the free days end, only new work waits for payment. Every job, bill and customer already written can still be opened, and backups keep working.</li><li><strong>Same rules as the bot.</strong> Garage mode follows the rules first tested in my Garage Service Diary Bot.</li><li><strong>Backups the owner controls.</strong> One ZIP holds the records, photos and PDFs, and restores on a new phone.</li></ul>
       </div>
     </section>
 
     <section>
       <h2>What’s next</h2>
       <div>
-<ul class="points"><li>Finish testing shared garages and switch them on in the store version.</li><li>Protect the owner’s online copy if the phone is lost. Today I move it by hand.</li></ul>
+<ul class="points"><li>Finish testing shared garages and bring them to the store version.</li><li>Protect the owner’s online copy if the phone is lost. Today I move it by hand.</li></ul>
       </div>
     </section>
 

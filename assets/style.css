@@ -204,3 +204,4 @@ h4 a:hover { text-decoration: underline; }
 .shots figcaption { margin-top: .6rem; }
 .shots .note { grid-column: 1 / -1; }
 @media (max-width: 52rem) { .shots { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 52.01rem) { .shots-5 { grid-template-columns: repeat(5, 1fr); } }
