@@ -39,11 +39,11 @@
     <a class="back" href="/#work">← Selected work</a>
     <p class="eyebrow" style="margin-top:1.25rem">Case study · Ruby · Claude API · MCP · Built and tested, not in production</p>
     <h1>Several agents at once, <em>and one that checks them.</em></h1>
-    <p class="lede">Agent Crew runs small teams of Claude agents in parallel. One team reviews a Rails pull request. The other reads a school’s figures and writes the principal’s morning summary. In both, a lead agent checks and merges what the others found.</p>
+    <p class="lede">Agent Crew runs small teams of AI agents in parallel, on Claude or, for code reviews, DeepSeek. One team reviews a Rails pull request. The other reads a school’s figures and writes the principal’s morning summary. In both, a lead agent checks and merges what the others found.</p>
     <dl class="facts">
       <div><dt>Teams on one engine</dt><dd>2</dd></div>
       <div><dt>Specialist agents</dt><dd>7</dd></div>
-      <div><dt>Automated tests</dt><dd>27</dd></div>
+      <div><dt>Automated tests</dt><dd>32</dd></div>
       <div><dt>Gems needed</dt><dd>0</dd></div>
     </dl>
   </div>
@@ -59,7 +59,7 @@
     <section>
       <h2>Working in parallel</h2>
       <div>
-<p>Each specialist has its own thread, conversation, tools, turn limit and time limit. A shared token limit stops new requests when it is reached. If one agent fails, the others finish, and the report says which part is missing.</p>
+<p>Each specialist has its own thread, conversation, tools, turn limit and time limit. Tokens are shared out equally, so one agent can’t use up another’s part. If one agent fails, the others finish, and the report says which part is missing.</p>
       </div>
     </section>
 
@@ -78,9 +78,16 @@
     </section>
 
     <section>
+      <h2>The first real reviews</h2>
+      <div>
+<p>I ran the review team on DeepSeek against a merged change to my school app: 13 files, about invoice payments.</p><ul class="points"><li><strong>The first run failed, and said so.</strong> Three of four reviewers kept opening files until they ran out of turns or tokens. The report was marked incomplete instead of clean.</li><li><strong>The fix.</strong> Near its limits an agent can no longer open files and has to hand in what it has confirmed.</li><li><strong>The second run finished.</strong> 372 seconds of agent work took 211 seconds and cost at most $0.71. It reported three gaps in the tests and no bugs. All three were accurate when checked against the code; one was worth acting on.</li></ul><p class="note">One small change is not a benchmark. It does not show how often the team would catch a serious bug.</p>
+      </div>
+    </section>
+
+    <section>
       <h2>What’s not there yet</h2>
       <div>
-<ul class="points"><li>The tests use real git repositories and local servers, with the AI replies written in advance. I have not measured review quality with live Claude replies yet.</li><li>No school uses the morning summary yet.</li><li>It runs from the command line and does not post to GitHub.</li></ul>
+<ul class="points"><li>It has not been measured on changes with known bugs, and not yet run with live Claude replies.</li><li>No school uses the morning summary yet.</li><li>It runs from the command line and does not post to GitHub.</li></ul>
       </div>
     </section>
   </div>
