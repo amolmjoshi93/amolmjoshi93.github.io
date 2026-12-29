@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Crew — case study · Amol Joshi</title>
+<meta name="description" content="Case study: Claude agents that work in parallel, one team reviewing Rails pull requests and one writing a principal’s morning summary, with a lead agent and code checks on their work.">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://amolmjoshi.dev/case-studies/agent-crew/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agent Crew — case study">
+<meta property="og:description" content="Case study: Claude agents that work in parallel, one team reviewing Rails pull requests and one writing a principal’s morning summary, with a lead agent and code checks on their work.">
+<meta property="og:url" content="https://amolmjoshi.dev/case-studies/agent-crew/">
+<meta property="og:image" content="https://amolmjoshi.dev/assets/og.png">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="mark" href="/" aria-label="Amol Joshi, home">Amol Joshi</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+  <nav id="site-nav" aria-label="Primary">
+    <a href="/#work">Work</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#stack">Stack</a>
+    <a href="/blogs/">Blog</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="study-hero wrap">
+    <a class="back" href="/#work">← Selected work</a>
+    <p class="eyebrow" style="margin-top:1.25rem">Case study · Ruby · Claude API · MCP · Built and tested, not in production</p>
+    <h1>Several agents at once, <em>and one that checks them.</em></h1>
+    <p class="lede">Agent Crew runs small teams of Claude agents in parallel. One team reviews a Rails pull request. The other reads a school’s figures and writes the principal’s morning summary. In both, a lead agent checks and merges what the others found.</p>
+    <dl class="facts">
+      <div><dt>Teams on one engine</dt><dd>2</dd></div>
+      <div><dt>Specialist agents</dt><dd>7</dd></div>
+      <div><dt>Automated tests</dt><dd>27</dd></div>
+      <div><dt>Gems needed</dt><dd>0</dd></div>
+    </dl>
+  </div>
+
+  <div class="study wrap">
+    <section>
+      <h2>Two teams</h2>
+      <div>
+<ul class="points"><li><strong>Pull request review.</strong> Four reviewers each take one area: security, data separation between schools, database performance and missing tests. The lead opens the code behind each finding and merges duplicates into one report.</li><li><strong>Morning summary.</strong> Three agents cover attendance, fees and the day’s plan through the <a href="../smart-school/">ManageMySmartSchool</a> MCP server. The lead turns their facts into a short summary for the principal.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Working in parallel</h2>
+      <div>
+<p>Each specialist has its own thread, conversation, tools, turn limit and time limit. A shared token limit stops new requests when it is reached. If one agent fails, the others finish, and the report says which part is missing.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Checked by code, not only by AI</h2>
+      <div>
+<ul class="points"><li><strong>Quotes must exist.</strong> A review finding has to quote a line that is really in the file. If it doesn’t, it goes back to the agent with the reason.</li><li><strong>Numbers must have a source.</strong> A figure in the school summary has to come from a tool or the built-in calculator.</li><li><strong>Nothing disappears.</strong> The lead has to place every finding exactly once, and the report lists what it dropped and why.</li></ul><p class="note">These checks prove that a quote or a number is real, not that the conclusion is right. A person still reads every report.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Limits on what agents can reach</h2>
+      <div>
+<ul class="points"><li><strong>Read-only.</strong> No agent can change code, post a comment or edit a school record.</li><li><strong>Likely secret files are held back</strong> by name, from the diff and from file requests.</li><li><strong>No student lookups.</strong> The tools that find a student are not available to the agents, and a student’s id can’t be passed.</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>What’s not there yet</h2>
+      <div>
+<ul class="points"><li>The tests use real git repositories and local servers, with the AI replies written in advance. I have not measured review quality with live Claude replies yet.</li><li>No school uses the morning summary yet.</li><li>It runs from the command line and does not post to GitHub.</li></ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 Amol Joshi</p>
+  <p><a href="/#contact">Get in touch</a></p>
+</footer>
+<script src="../../assets/menu.js" defer></script>
+</body>
+</html>
